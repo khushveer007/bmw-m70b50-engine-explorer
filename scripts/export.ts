@@ -11,6 +11,7 @@ import {
   Box3, DoubleSide, Mesh, MeshStandardMaterial, Vector3,
   type BufferGeometry, type Object3D,
 } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Assembly, Part } from '../src/assembly'
 import { materialName } from '../src/materials'
 import { buildModel } from '../src/model'
@@ -332,6 +333,8 @@ function compareRoundTrip(
     assert(indices.getCount() % 3 === 0)
     trianglesPerInstance += indices.getCount() / 3
   }
+  const systems: Record<string, number> = {}
+  for (const part of assembly.parts) systems[part.system] = (systems[part.system] ?? 0) + 1
   const partsWithGeometry = new Set<string>()
   const partsWithDirectGeometry = new Set<string>()
   for (const node of meshNodes) {
@@ -351,6 +354,7 @@ function compareRoundTrip(
   return {
     status: 'passed',
     parts: partNodes.length,
+    partsBySystem: systems,
     partsWithGeometry: partsWithGeometry.size,
     partsWithDirectGeometry: partsWithDirectGeometry.size,
     partsWithoutGeometry: partNodes.filter(node => !partsWithGeometry.has(String(node.getExtras().id))).map(node => ({
@@ -405,6 +409,20 @@ async function writeExactBinary(io: NodeIO, document: Document) {
   return Buffer.concat([header, jsonChunk, binChunk])
 }
 
+async function checkThreeLoader(bytes: Uint8Array, expectedParts: number, expectedMeshes: number) {
+  const content = Uint8Array.from(bytes)
+  const { scene } = await new GLTFLoader().parseAsync(content.buffer, '')
+  const parts = new Set<string>()
+  const meshes: Mesh[] = []
+  scene.traverse(object => {
+    if (typeof object.userData.id === 'string') parts.add(object.userData.id)
+    if (object instanceof Mesh) meshes.push(object)
+  })
+  assert.equal(parts.size, expectedParts, 'Three.js importer changed part coverage')
+  assert.equal(meshes.length, expectedMeshes, 'Three.js importer changed mesh coverage')
+  return { status: 'passed', parts: parts.size, meshInstances: meshes.length }
+}
+
 async function exportView(assembly: Assembly, view: 'assembled' | 'exploded', explosion: number) {
   assembly.update(simulate(0), explosion)
   const document = new Document()
@@ -443,6 +461,7 @@ async function exportView(assembly: Assembly, view: 'assembled' | 'exploded', ex
   assert.equal(header.getUint32(8, true), bytes.byteLength, 'Invalid GLB header length')
   const imported = await io.readBinary(bytes)
   const validation = compareRoundTrip(assembly, imported, originals, document)
+  const threeJs = await checkThreeLoader(bytes, validation.parts, validation.meshInstances)
   const khronos = await externalValidator?.validateBytes(bytes, { uri: `${view}.glb` })
   if (khronos) assert.equal(khronos.issues.numErrors, 0, JSON.stringify(khronos.issues.messages.slice(0, 3)))
   return {
@@ -457,6 +476,7 @@ async function exportView(assembly: Assembly, view: 'assembled' | 'exploded', ex
       uniqueGeometries: writer.uniqueGeometries(),
       omittedZeroAreaTrianglesInUniqueGeometries: writer.degenerateTriangles(),
       ...validation,
+      threeJs,
       khronos: khronos ? {
         status: 'passed',
         version: khronos.validatorVersion,
@@ -484,6 +504,7 @@ try {
     status: 'passed',
     lengthUnit: 'm',
     crankAngleDegrees: 0,
+    content: 'Static pose snapshots of the procedural assembly. Interactive simulation and browser lighting are provided by the website.',
     validationMethod: 'Reimport both GLB byte streams, compare scene graph, per-part transforms, metadata, binary geometry, materials and world bounds against the procedural model.',
     assets: assets.map(asset => asset.report),
   }
