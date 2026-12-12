@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "lengthUnit": "m",
+  "crankAngleDegrees": 0,
+  "content": "Static pose snapshots of the procedural assembly. Interactive simulation and browser lighting are provided by the website.",
+  "validationMethod": "Reimport both GLB byte streams, compare scene graph, per-part transforms, metadata, binary geometry, materials and world bounds against the procedural model.",
+  "assets": [
+    {
+      "path": "public/models/assembled.glb",
+      "explosion": 0,
+      "bytes": 31105040,
+      "sha256": "907a4b0f1d8f428f92c6349266490a6fb353a83e43761b3acda2b7cd7097d4ea",
+      "uniqueGeometries": 1139,
+      "omittedZeroAreaTrianglesInUniqueGeometries": 5791,
+      "status": "passed",
+      "parts": 1408,
+      "partsBySystem": {
+        "block": 86,
+        "sump": 136,
+        "accessories": 86,
+        "crank": 41,
+        "rods": 84,
+        "pistons": 84,
+        "heads": 154,
+        "cams": 34,
+        "covers": 74,
+        "ignition": 109,
+        "valves": 168,
+        "timing": 161,
+        "cooling": 17,
+        "intake": 86,
+        "fuel": 16,
+        "exhaust": 72
+      },
+      "partsWithGeometry": 1408,
+      "partsWithDirectGeometry": 1405,
+      "partsWithoutGeometry": [],
+      "nodes": 7492,
+      "meshInstances": 4510,
+      "uniqueMeshes": 1141,
+      "accessors": 3417,
+      "materials": 18,
+      "expandedTriangleCount": 2074852,
+      "dimensions": {
+        "sourceBoundingBoxMeters": {
+          "min": [
+            -0.34682395935058596,
+            -0.21,
+            -0.360868408203125
+          ],
+          "max": [
+            0.34682395935058596,
+            0.4369499999880791,
+            0.452281223228346
+          ]
+        },
+        "importedBoundingBoxMeters": {
+          "min": [
+            -0.3468239619731903,
+            -0.20999999980628492,
+            -0.3608683943748474
+          ],
+          "max": [
+            0.3468239619731903,
+            0.43695000001601875,
+            0.452281223067654
+          ]
+        },
+        "importedSpansMeters": [
+          0.6936479239463806,
+          0.6469499998223036,
+          0.8131496174425015
+        ],
+        "maximumErrorMeters": 1.3828277578564752e-8,
+        "toleranceMeters": 0.000001
+      },
+      "placements": {
+        "maximumWorldMatrixError": 1.1102230246251565e-16,
+        "tolerance": 0.000001
+      },
+      "threeJs": {
+        "status": "passed",
+        "parts": 1408,
+        "meshInstances": 4510
+      },
+      "khronos": {
+        "status": "passed",
+        "version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      }
+    },
+    {
+      "path": "public/models/exploded.glb",
+      "explosion": 1,
+      "bytes": 31141128,
+      "sha256": "8e30c4eb9a48361ca8ce17f3838b2422631e36dcc001b22199ca470f9e4fa54c",
+      "uniqueGeometries": 1139,
+      "omittedZeroAreaTrianglesInUniqueGeometries": 5791,
+      "status": "passed",
+      "parts": 1408,
+      "partsBySystem": {
+        "block": 86,
+        "sump": 136,
+        "accessories": 86,
+        "crank": 41,
+        "rods": 84,
+        "pistons": 84,
+        "heads": 154,
+        "cams": 34,
+        "covers": 74,
+        "ignition": 109,
+        "valves": 168,
+        "timing": 161,
+        "cooling": 17,
+        "intake": 86,
+        "fuel": 16,
+        "exhaust": 72
+      },
+      "partsWithGeometry": 1408,
+      "partsWithDirectGeometry": 1405,
+      "partsWithoutGeometry": [],
+      "nodes": 7492,
+      "meshInstances": 4510,
+      "uniqueMeshes": 1141,
+      "accessors": 3417,
+      "materials": 18,
+      "expandedTriangleCount": 2074852,
+      "dimensions": {
+        "sourceBoundingBoxMeters": {
+          "min": [
+            -0.5738239593505859,
+            -0.5454799999946356,
+            -0.4826999999046326
+          ],
+          "max": [
+            0.5738239593505859,
+            0.7669499999880791,
+            0.6668999938964844
+          ]
+        },
+        "importedBoundingBoxMeters": {
+          "min": [
+            -0.5738239619731904,
+            -0.5454799999939371,
+            -0.482699999718368
+          ],
+          "max": [
+            0.5738239619731904,
+            0.7669500000160188,
+            0.6668999819755554
+          ]
+        },
+        "importedSpansMeters": [
+          1.1476479239463808,
+          1.312430000009956,
+          1.1495999816939235
+        ],
+        "maximumErrorMeters": 1.1920928910669204e-8,
+        "toleranceMeters": 0.000001
+      },
+      "placements": {
+        "maximumWorldMatrixError": 1.6653345369377348e-16,
+        "tolerance": 0.000001
+      },
+      "threeJs": {
+        "status": "passed",
+        "parts": 1408,
+        "meshInstances": 4510
+      },
+      "khronos": {
+        "status": "passed",
+        "version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      }
+    }
+  ]
+}
