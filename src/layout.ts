@@ -22,7 +22,7 @@ const panel=(id:string,title:string,svg:IconNode)=>`<section class="drawer" id="
 export function layout(){
   return `
   <header>
-    <div class="identity"><img src="/roundel.svg" width="39" height="39" alt="BMW">
+    <div class="identity"><img src="./roundel.svg" width="39" height="39" alt="BMW">
       <div><h1>BMW M70B50</h1><div class="carline">E32 750i <i></i> 5.0 L V12</div></div>
     </div>
     <nav aria-label="View modes">${modeItem('assembled')}${modeItem('cutaway')}${modeItem('exploded')}

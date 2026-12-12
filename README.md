@@ -1,5 +1,7 @@
 # BMW M70B50 engine explorer
 
+[Open the live engine explorer](https://khushveer007.github.io/bmw-m70b50-engine-explorer/)
+
 Open [M70B50.html](M70B50.html) in a WebGL2 browser to inspect the early BMW E32 750i V12 offline. Keep the [models folder](public/models) under public beside that file to use its GLB downloads. The entire engine is built procedurally at launch. The website never loads the GLBs to draw the engine.
 
 [Assembled model](public/models/assembled.glb) · [Exploded model](public/models/exploded.glb) · [12.5-second film](qa/M70B50.mp4) · [Rendered views](qa/screenshots)
@@ -52,3 +54,7 @@ For an additional standards check, install gltf-validator in a separate npm pref
 This independent engineering visualization combines verified nominal dimensions and kinematic relationships with reconstructed castings and estimated installation details. It has no manufacturing or service certification. The selected 8° advance and gas effects are illustrative. Refer to the original BMW literature for physical servicing.
 
 ![BMW M70B50 assembled model](qa/screenshots/desktop.png)
+
+## GitHub Pages
+
+Pushes to main trigger the [Pages workflow](.github/workflows/pages.yml). It installs the locked dependencies, runs a production build and deploys the contents of dist with the two metric GLBs included. The app uses relative paths for the project subdirectory. The live site is [khushveer007.github.io/bmw-m70b50-engine-explorer](https://khushveer007.github.io/bmw-m70b50-engine-explorer/).
