@@ -211,11 +211,11 @@ function buildBanks(a: Assembly, block: Object3D) {
     }
   }
 
-  const bridge: P[] = [[-29, 146], [-17, 132], [17, 132], [29, 146], [34, 143],
-    [19, 124], [-19, 124], [-34, 143]]
+  const bridge: P[] = [[-26, 159], [-15, 147], [15, 147], [26, 159], [24, 151],
+    [16, 141], [-16, 141], [-24, 151]]
   a.mesh(block, section(bridge, [], 563, 1), 'cast', [0, 0, -281.5]).name = 'Valley tie web'
   for (const axial of [-225, -150, -75, 0, 75, 150, 225]) {
-    a.box(block, 'cast', [20, 8, 10], [0, 135, axial], 2)
+    a.box(block, 'cast', [20, 8, 10], [0, 151, axial], 2)
   }
 
   // Open bore geometry in the longitudinal gallery and its branches.
@@ -224,16 +224,16 @@ function buildBanks(a: Assembly, block: Object3D) {
       parent: block, dimensions: 'Ø10 mm passage used in this model',
       status: 'Documented route · estimated drill sizes', relation: 'Crankcase, oil filter return and bearing oil feeds.',
     })
-  a.ring(rail, 'cast', 11, 5, 561, [0, 98, 0], 'z', 24, 0)
+  a.ring(rail, 'cast', 9, 5, 561, [0, 135, 0], 'z', 24, 0)
   for (let i = 0; i < 7; i++) {
-    a.ring(rail, 'cast', 6, 2.25, 49, [0, 68, capSeat(i)], 'y', 18, 0)
+    a.ring(rail, 'cast', 6, 2.25, 86, [0, 88, capSeat(i)], 'y', 18, 0)
   }
   for (const z of [-284, 284]) {
     const plug = a.part('block', 'Oil gallery plug', 'dark',
       'Closes the drilled end of the crankcase feed gallery.', [0, 0, Math.sign(z) * 25],
       { parent: rail, detail: true })
-    a.cyl(plug, 'steel', 7, 6, [0, 98, z], 'z', 6)
-    a.ring(plug, 'copper', 7.2, 4.8, 1, [0, 98, z - Math.sign(z) * 3.4], 'z', 18)
+    a.cyl(plug, 'steel', 7, 6, [0, 135, z], 'z', 6)
+    a.ring(plug, 'copper', 7.2, 4.8, 1, [0, 135, z - Math.sign(z) * 3.4], 'z', 18)
   }
 }
 
