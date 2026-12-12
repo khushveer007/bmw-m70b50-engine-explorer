@@ -29,7 +29,11 @@ export function validateGeometryMotion(assembly: Assembly) {
   const springs = assembly.parts.filter(part => /^(Intake|Exhaust) (outer|inner) valve spring \d+$/i.test(part.name))
   const timing = timingLayout()
   const belts = beltLayouts()
-  const meshCount = new Map<string, number>()
+  let meshCount = 0
+  let emptyMeshes = 0
+  let unownedMeshes = 0
+  let invalidVertices = 0
+  const checkedGeometry = new Set<string>()
   const checks: Check[] = [
     numberCheck('rendered connecting rods', 12, rods.length, 0, 'rods'),
     numberCheck('rendered wrist pins', 12, assembly.parts.filter(part => /^Wrist pin \d+$/.test(part.name)).length, 0, 'pins'),
@@ -43,10 +47,61 @@ export function validateGeometryMotion(assembly: Assembly) {
   ]
   assembly.root.traverse(object => {
     if (!(object instanceof Mesh)) return
-    const vertexCount = object.geometry.getAttribute('position')?.count ?? 0
-    meshCount.set(object.uuid, vertexCount)
+    const vertices = object.geometry.getAttribute('position')
+    meshCount++
+    if (!vertices?.count) emptyMeshes++
+    if (!assembly.owner(object)) unownedMeshes++
+    if (!vertices || checkedGeometry.has(object.geometry.uuid)) return
+    checkedGeometry.add(object.geometry.uuid)
+    for (let index = 0; index < vertices.count; index++) {
+      if (![vertices.getX(index), vertices.getY(index), vertices.getZ(index)].every(Number.isFinite)) invalidVertices++
+    }
   })
-  checks.push(numberCheck('empty mesh buffers', 0, [...meshCount.values()].filter(value => !value).length, 0, 'meshes'))
+  checks.push(
+    numberCheck('empty mesh buffers', 0, emptyMeshes, 0, 'meshes'),
+    numberCheck('meshes without a logical owner', 0, unownedMeshes, 0, 'meshes'),
+    numberCheck('nonfinite mesh position attributes in assembled pose', 0, invalidVertices, 0, 'vertices'),
+  )
+
+  let bearingWidthError = 0
+  let journalWidthError = 0
+  let mainAxisError = 0
+  let missingFits = 0
+  const geometryWidth = (name: string) => {
+    const object = get(name)
+    const mesh = object?.children.find((child): child is Mesh => child instanceof Mesh)
+    if (!mesh) {
+      missingFits++
+      return 0
+    }
+    mesh.geometry.computeBoundingBox()
+    const box = mesh.geometry.boundingBox!
+    return box.max.z - box.min.z
+  }
+  setPose(0)
+  for (let i = 1; i <= 7; i++) {
+    const main = get(`Main journal ${i}`)
+    if (!main) missingFits++
+    else mainAxisError = Math.max(mainAxisError, world(main).distanceTo(new Vector3(0, 0, (4 - i) * 91)))
+    journalWidthError = Math.max(journalWidthError, Math.abs(geometryWidth(`Main journal ${i}`) - 26))
+    for (const side of ['upper', 'lower']) {
+      bearingWidthError = Math.max(bearingWidthError, Math.abs(geometryWidth(`Main bearing ${side} shell ${i}`) - 22.6))
+    }
+  }
+  for (let i = 1; i <= 6; i++) {
+    journalWidthError = Math.max(journalWidthError, Math.abs(geometryWidth(`Crankpin ${i}`) - 36))
+  }
+  for (let n = 1; n <= 12; n++) {
+    for (const side of ['upper', 'lower']) {
+      bearingWidthError = Math.max(bearingWidthError, Math.abs(geometryWidth(`Big-end bearing shell ${n} · ${side}`) - 16))
+    }
+  }
+  checks.push(
+    numberCheck('missing bearing fit geometry probes', 0, missingFits, 0, 'parts'),
+    numberCheck('main journal coaxial stations', 0, mainAxisError, 0.01, 'mm'),
+    numberCheck('rendered main and big-end bearing shell widths', 0, bearingWidthError, 0.01, 'mm'),
+    numberCheck('rendered nominal modeled journal widths', 0, journalWidthError, 0.01, 'mm', 'Checks model fit dimensions of 26 mm at the main journals and 36 mm at the crankpins.'),
+  )
 
   const closed = new Map<number, Map<Part, Vector3>>()
   for (const cylinder of zero.cylinders) {
@@ -59,7 +114,7 @@ export function validateGeometryMotion(assembly: Assembly) {
   ]))
 
   const residual = { pin: 0, pinAxis: 0, wrist: 0, piston: 0, rodLength: 0, spring: 0, poppet: 0, sprockets: 0, belts: 0,
-    linkPosition: 0, linkEnds: 0, invalid: 0, missing: 0 }
+    linkPosition: 0, linkEnds: 0, invalid: 0, missing: 0, camAxis: 0, camPhase: 0 }
   let maxLinkStrain = 0
   const temporary = new Vector3()
   const joint = new Vector3()
@@ -124,6 +179,18 @@ export function validateGeometryMotion(assembly: Assembly) {
       }
       residual.sprockets = Math.max(residual.sprockets, wrappedAngleError(node.rotation.z, -angle * degToRad / (i === 0 ? 1 : 2)))
     }
+    for (let bank = 1; bank <= 2; bank++) {
+      const cam = get(`Overhead camshaft • bank ${bank}`)
+      const sprocket = get(timing.sprockets[bank].name)
+      if (!cam || !sprocket) {
+        residual.missing++
+        continue
+      }
+      const camCenter = world(cam)
+      const sprocketCenter = world(sprocket)
+      residual.camAxis = Math.max(residual.camAxis, Math.hypot(camCenter.x - sprocketCenter.x, camCenter.y - sprocketCenter.y))
+      residual.camPhase = Math.max(residual.camPhase, wrappedAngleError(cam.rotation.z, sprocket.rotation.z))
+    }
     for (const belt of belts) {
       for (const wheel of belt.wheels) {
         const node = get(wheel.name)
@@ -181,6 +248,8 @@ export function validateGeometryMotion(assembly: Assembly) {
     numberCheck('piston wrist center follows the simulation', 0, residual.piston, 0.01, 'mm'),
     numberCheck('rendered poppet motion follows valve lift', 0, residual.poppet, 0.01, 'mm'),
     numberCheck('rendered spring height follows valve lift', 0, residual.spring, 0.01, 'mm'),
+    numberCheck('overhead camshaft axes and sprocket centers coincide', 0, residual.camAxis, 0.01, 'mm'),
+    numberCheck('overhead camshaft phase follows cam sprockets', 0, residual.camPhase, 1e-8, 'rad'),
     numberCheck('crank and cam sprocket phase at 2:1', 0, residual.sprockets, 1e-8, 'rad'),
     numberCheck('accessory wheel angular ratios track belt pitch speed', 0, residual.belts, 1e-8, 'rad'),
     numberCheck('chain link travel follows pitch path', 0, residual.linkPosition, 0.01, 'mm'),
@@ -191,5 +260,5 @@ export function validateGeometryMotion(assembly: Assembly) {
     numberCheck('core rendered mechanism repeats after 720°', 0, repeated, 1e-9, 'max matrix element difference'),
     exactCheck('unique logical component IDs', assembly.parts.length, new Set(assembly.parts.map(part => part.id)).size),
   )
-  return { checks, parts: assembly.parts.length, meshes: meshCount.size, maximumTimingLinkPitchApproximation: maxLinkStrain }
+  return { checks, parts: assembly.parts.length, meshes: meshCount, maximumTimingLinkPitchApproximation: maxLinkStrain }
 }

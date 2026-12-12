@@ -1,0 +1,1131 @@
+{
+  "engine": "BMW M70B50",
+  "schemaVersion": 1,
+  "nodeVersion": "v22.22.1",
+  "summary": {
+    "pass": 96,
+    "fail": 0,
+    "unexecuted": 0
+  },
+  "geometry": {
+    "logicalParts": 1128,
+    "meshInstances": 3583,
+    "timingLinkPitchApproximation": 0.004550383774995614
+  },
+  "sampling": {
+    "stepDeg": 0.5,
+    "samplesPerSpeed": 1441,
+    "rpmResults": [
+      {
+        "rpm": 0,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 0,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 1,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 3.816225547376151e-12,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 100,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 3.816225668806794e-10,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 700,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 2.671358245720512e-9,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 1500,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 5.724339224855157e-9,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 3000,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 1.1448678449710314e-8,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 4500,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 1.7173015010030213e-8,
+        "maxCycleScalarError": 0
+      },
+      {
+        "rpm": 6000,
+        "samples": 1441,
+        "maxVelocityErrorMetresPerSecond": 2.289735689942063e-8,
+        "maxCycleScalarError": 0
+      }
+    ]
+  },
+  "endurance": {
+    "crankRevolutionsForward": 24000,
+    "crankRevolutionsReverse": 24000,
+    "sampledFrames": 7579
+  },
+  "firingEvents": [
+    {
+      "angle": 0,
+      "cylinder": 1
+    },
+    {
+      "angle": 60,
+      "cylinder": 7
+    },
+    {
+      "angle": 120,
+      "cylinder": 5
+    },
+    {
+      "angle": 180,
+      "cylinder": 11
+    },
+    {
+      "angle": 240,
+      "cylinder": 3
+    },
+    {
+      "angle": 300,
+      "cylinder": 9
+    },
+    {
+      "angle": 360,
+      "cylinder": 6
+    },
+    {
+      "angle": 420,
+      "cylinder": 12
+    },
+    {
+      "angle": 480,
+      "cylinder": 2
+    },
+    {
+      "angle": 540,
+      "cylinder": 8
+    },
+    {
+      "angle": 600,
+      "cylinder": 4
+    },
+    {
+      "angle": 660,
+      "cylinder": 10
+    }
+  ],
+  "checks": [
+    {
+      "id": "cylinder count",
+      "expected": 12,
+      "measured": 12,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "cylinders"
+    },
+    {
+      "id": "included bank angle",
+      "expected": 60,
+      "measured": 60,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "nominal bore",
+      "expected": 84,
+      "measured": 84,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "nominal stroke",
+      "expected": 75,
+      "measured": 75,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "crank throw radius",
+      "expected": 37.5,
+      "measured": 37.5,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "reported displacement",
+      "expected": 4988,
+      "measured": 4988,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "cm³"
+    },
+    {
+      "id": "calculated displacement",
+      "expected": 4987.592496839156,
+      "measured": 4987.5924968391555,
+      "tolerance": 1e-8,
+      "maxError": 9.094947017729282e-13,
+      "status": "pass",
+      "units": "cm³"
+    },
+    {
+      "id": "listed compression ratio",
+      "expected": 8.8,
+      "measured": 8.8,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "ratio"
+    },
+    {
+      "id": "maximum RPM",
+      "expected": 6000,
+      "measured": 6000,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "rpm"
+    },
+    {
+      "id": "cylinder spacing",
+      "expected": 91,
+      "measured": 91,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "connecting rod eye-to-eye length",
+      "expected": 135,
+      "measured": 135,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "axial bank offset",
+      "expected": 17,
+      "measured": 17,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "cylinder bank and number order",
+      "expected": [
+        "1:right",
+        "2:right",
+        "3:right",
+        "4:right",
+        "5:right",
+        "6:right",
+        "7:left",
+        "8:left",
+        "9:left",
+        "10:left",
+        "11:left",
+        "12:left"
+      ],
+      "measured": [
+        "1:right",
+        "2:right",
+        "3:right",
+        "4:right",
+        "5:right",
+        "6:right",
+        "7:left",
+        "8:left",
+        "9:left",
+        "10:left",
+        "11:left",
+        "12:left"
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "published firing order",
+      "expected": [
+        1,
+        7,
+        5,
+        11,
+        3,
+        9,
+        6,
+        12,
+        2,
+        8,
+        4,
+        10
+      ],
+      "measured": [
+        1,
+        7,
+        5,
+        11,
+        3,
+        9,
+        6,
+        12,
+        2,
+        8,
+        4,
+        10
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "cylinder station and numbering from front to rear",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "common pin station",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "firing TDC count per 720°",
+      "expected": 12,
+      "measured": 12,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "events"
+    },
+    {
+      "id": "firing TDC sequence measured from cylinder states",
+      "expected": [
+        1,
+        7,
+        5,
+        11,
+        3,
+        9,
+        6,
+        12,
+        2,
+        8,
+        4,
+        10
+      ],
+      "measured": [
+        1,
+        7,
+        5,
+        11,
+        3,
+        9,
+        6,
+        12,
+        2,
+        8,
+        4,
+        10
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "all firing intervals including cycle boundary",
+      "expected": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "measured": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "firing display matches last firing TDC",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "states"
+    },
+    {
+      "id": "firing TDC piston travel",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "firing TDC piston velocity",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-7,
+      "maxError": 0,
+      "status": "pass",
+      "units": "m/s"
+    },
+    {
+      "id": "piston stroke measured over the full cycle",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm error"
+    },
+    {
+      "id": "piston stays on the cylinder axis",
+      "expected": 0,
+      "measured": 1.4210854715202004e-14,
+      "tolerance": 0.01,
+      "maxError": 1.4210854715202004e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "bank orientation measured from wrist centers",
+      "expected": 0,
+      "measured": 1.1102230246251565e-16,
+      "tolerance": 1e-8,
+      "maxError": 1.1102230246251565e-16,
+      "status": "pass",
+      "units": "rad"
+    },
+    {
+      "id": "wrist travel matches its bore-axis projection",
+      "expected": 0,
+      "measured": 2.842170943040401e-14,
+      "tolerance": 0.01,
+      "maxError": 2.842170943040401e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "constant connecting rod length",
+      "expected": 0,
+      "measured": 8.526512829121202e-14,
+      "tolerance": 0.01,
+      "maxError": 8.526512829121202e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "connecting rod rotation faces the wrist center",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "rad"
+    },
+    {
+      "id": "moving pin radius",
+      "expected": 0,
+      "measured": 7.105427357601002e-15,
+      "tolerance": 0.01,
+      "maxError": 7.105427357601002e-15,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "two rods share the same pin coordinates in the cross section",
+      "expected": 0,
+      "measured": 7.32410687763558e-14,
+      "tolerance": 0.01,
+      "maxError": 7.32410687763558e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "crank phase across all six pin stations",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "cam rotates at half crank speed",
+      "expected": 0.5,
+      "measured": 0.5000000001255103,
+      "tolerance": 1e-7,
+      "maxError": 1.255102688446641e-10,
+      "status": "pass",
+      "units": "cam degrees per crank degree",
+      "detail": "Measured error from central differences, including the cycle wrap."
+    },
+    {
+      "id": "cylinder volume from the wrist projection and equivalent clearance volume",
+      "expected": 0,
+      "measured": 1.7053025658242404e-13,
+      "tolerance": 0.00001,
+      "maxError": 1.7053025658242404e-13,
+      "status": "pass",
+      "units": "cm³"
+    },
+    {
+      "id": "piston velocity from central differences at all RPM values",
+      "expected": 0,
+      "measured": 2.289735689942063e-8,
+      "tolerance": 0.00001,
+      "maxError": 2.289735689942063e-8,
+      "status": "pass",
+      "units": "m/s"
+    },
+    {
+      "id": "reported RPM follows the setting",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "rpm"
+    },
+    {
+      "id": "master crank angle normalization",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "local cylinder phase",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "stroke sequencing errors",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "states"
+    },
+    {
+      "id": "valve event window errors",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "states"
+    },
+    {
+      "id": "maximum intake valve lift",
+      "expected": 10.6,
+      "measured": 10.6,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "maximum exhaust valve lift",
+      "expected": 10.6,
+      "measured": 10.6,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "intake peak lift phase",
+      "expected": 464,
+      "measured": 464,
+      "tolerance": 0.5,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "exhaust peak lift phase",
+      "expected": 252,
+      "measured": 252,
+      "tolerance": 0.5,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "intake first and last positive sample",
+      "expected": [
+        340.5,
+        587.5
+      ],
+      "measured": [
+        340.5,
+        587.5
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "exhaust first and last positive sample",
+      "expected": [
+        128.5,
+        375.5
+      ],
+      "measured": [
+        128.5,
+        375.5
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "finite simulation state",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "values"
+    },
+    {
+      "id": "same simulation state one cycle later",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "absolute scalar error"
+    },
+    {
+      "id": "transport endurance clock error",
+      "expected": 0,
+      "measured": 1.862645149230957e-9,
+      "tolerance": 1e-8,
+      "maxError": 1.862645149230957e-9,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "finite endurance states",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "states"
+    },
+    {
+      "id": "endurance phase after whole turns",
+      "expected": 23.125,
+      "measured": 23.125,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "endurance cylinder states restore after whole turns",
+      "expected": [
+        23.125,
+        263.125,
+        503.125,
+        143.125,
+        623.125,
+        383.125,
+        683.125,
+        203.125,
+        443.125,
+        83.125,
+        563.125,
+        323.125
+      ],
+      "measured": [
+        23.125,
+        263.125,
+        503.125,
+        143.125,
+        623.125,
+        383.125,
+        683.125,
+        203.125,
+        443.125,
+        83.125,
+        563.125,
+        323.125
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "forward and reverse endurance returns to same crank phase",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "pause stores fixed crank angle",
+      "expected": 23.125,
+      "measured": 23.125,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "descending scrub and equivalent positive seek produce identical cylinder states",
+      "expected": true,
+      "measured": true,
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "frame step from paused seek",
+      "expected": -311.25,
+      "measured": -311.25,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "next and previous firing events",
+      "expected": [
+        60,
+        120,
+        60,
+        -60
+      ],
+      "measured": [
+        60,
+        120,
+        60,
+        -60
+      ],
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "running at 0 rpm holds crank angle",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-8,
+      "maxError": 0,
+      "status": "pass",
+      "units": "°"
+    },
+    {
+      "id": "rendered connecting rods",
+      "expected": 12,
+      "measured": 12,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "rods"
+    },
+    {
+      "id": "rendered wrist pins",
+      "expected": 12,
+      "measured": 12,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "pins"
+    },
+    {
+      "id": "rendered shared crankpins",
+      "expected": 6,
+      "measured": 6,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "journals"
+    },
+    {
+      "id": "rendered main journals",
+      "expected": 7,
+      "measured": 7,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "journals"
+    },
+    {
+      "id": "rendered cam lobes",
+      "expected": 24,
+      "measured": 24,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "lobes"
+    },
+    {
+      "id": "rendered poppets",
+      "expected": 24,
+      "measured": 24,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "valves"
+    },
+    {
+      "id": "rendered concentric valve springs",
+      "expected": 48,
+      "measured": 48,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "springs"
+    },
+    {
+      "id": "rendered simplex timing chain links",
+      "expected": 134,
+      "measured": 134,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "links"
+    },
+    {
+      "id": "timing loop pitch closure",
+      "expected": 1276.3500000000001,
+      "measured": 1276.3499999999913,
+      "tolerance": 1e-8,
+      "maxError": 8.86757334228605e-12,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "empty mesh buffers",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "meshes"
+    },
+    {
+      "id": "meshes without a logical owner",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "meshes"
+    },
+    {
+      "id": "nonfinite mesh position attributes in assembled pose",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "vertices"
+    },
+    {
+      "id": "crankpin bearing centers measured in scene",
+      "expected": 0,
+      "measured": 9.565974336450908e-14,
+      "tolerance": 0.01,
+      "maxError": 9.565974336450908e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "big-end axial station measured in scene",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "wrist-pin joint measured in scene",
+      "expected": 0,
+      "measured": 5.859285502108464e-14,
+      "tolerance": 0.01,
+      "maxError": 5.859285502108464e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "rod length measured in scene",
+      "expected": 0,
+      "measured": 2.842170943040401e-14,
+      "tolerance": 0.01,
+      "maxError": 2.842170943040401e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "piston wrist center follows the simulation",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "rendered poppet motion follows valve lift",
+      "expected": 0,
+      "measured": 3.1776437161565096e-14,
+      "tolerance": 0.01,
+      "maxError": 3.1776437161565096e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "rendered spring height follows valve lift",
+      "expected": 0,
+      "measured": 0.0000019203979491067003,
+      "tolerance": 0.01,
+      "maxError": 0.0000019203979491067003,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "overhead camshaft axes and sprocket centers coincide",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "overhead camshaft phase follows cam sprockets",
+      "expected": 0,
+      "measured": 4.440892098500626e-16,
+      "tolerance": 1e-8,
+      "maxError": 4.440892098500626e-16,
+      "status": "pass",
+      "units": "rad"
+    },
+    {
+      "id": "crank and cam sprocket phase at 2:1",
+      "expected": 0,
+      "measured": 1.133107779529596e-15,
+      "tolerance": 1e-8,
+      "maxError": 1.133107779529596e-15,
+      "status": "pass",
+      "units": "rad"
+    },
+    {
+      "id": "accessory wheel angular ratios track belt pitch speed",
+      "expected": 0,
+      "measured": 9.797174393178826e-16,
+      "tolerance": 1e-8,
+      "maxError": 9.797174393178826e-16,
+      "status": "pass",
+      "units": "rad"
+    },
+    {
+      "id": "chain link travel follows pitch path",
+      "expected": 0,
+      "measured": 5.147390503530811e-13,
+      "tolerance": 0.01,
+      "maxError": 5.147390503530811e-13,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "chain link ends stay joined",
+      "expected": 0,
+      "measured": 1.4210854715202004e-14,
+      "tolerance": 0.01,
+      "maxError": 1.4210854715202004e-14,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "finite scene matrices",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "transforms"
+    },
+    {
+      "id": "missing mechanism joint or motion probes",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "probe samples"
+    },
+    {
+      "id": "reassembly restores absolute scene transforms",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-9,
+      "maxError": 0,
+      "status": "pass",
+      "units": "max matrix element difference"
+    },
+    {
+      "id": "core rendered mechanism repeats after 720°",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-9,
+      "maxError": 0,
+      "status": "pass",
+      "units": "max matrix element difference"
+    },
+    {
+      "id": "unique logical component IDs",
+      "expected": 1128,
+      "measured": 1128,
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "modeled cylinder bores",
+      "expected": 12,
+      "measured": 12,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "bores"
+    },
+    {
+      "id": "rendered bore station error",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "missing bore measurement rays",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "rays"
+    },
+    {
+      "id": "rendered bore diameter deviation",
+      "expected": 0,
+      "measured": 0.015052540006308845,
+      "tolerance": 0.02,
+      "maxError": 0.015052540006308845,
+      "status": "pass",
+      "units": "mm",
+      "detail": "24 diameter rays per bore. Range 83.984947–83.997924 mm reflects round-mesh faceting."
+    },
+    {
+      "id": "mesh distance regression with 0.25 mm gap",
+      "expected": 0.25,
+      "measured": 0.25,
+      "tolerance": 1e-9,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "mesh distance respects maximum search radius",
+      "expected": true,
+      "measured": true,
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "mesh distance detects overlapping faces",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 1e-9,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "ray parity detects fully enclosed mesh",
+      "expected": true,
+      "measured": true,
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    },
+    {
+      "id": "ray parity excludes separate mesh",
+      "expected": false,
+      "measured": false,
+      "tolerance": null,
+      "maxError": null,
+      "status": "pass"
+    }
+  ]
+}
