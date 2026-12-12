@@ -1,0 +1,23 @@
+{
+  "test": "Display instancing, merged siblings, explosion poses, clipped picking, visibility and material changes",
+  "pass": true,
+  "environment": {
+    "runtime": "v22.22.1",
+    "platform": "linux",
+    "kernel": "7.0.0-1017-oracle",
+    "model": "AMD EPYC 9J14 96-Core Processor",
+    "logicalCpus": 8
+  },
+  "inventory": {
+    "sourceMeshCount": 3881,
+    "displayMeshCount": 877,
+    "instancedBatches": 185
+  },
+  "setupMs": 113.046,
+  "sync": {
+    "frames": 300,
+    "medianMs": 0.592,
+    "p95Ms": 0.773
+  },
+  "scope": "Node CPU measurements. Source assembly update, actual WebGL commands, GPU time and frame rate are outside this benchmark."
+}
