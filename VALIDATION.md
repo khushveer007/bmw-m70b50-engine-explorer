@@ -27,3 +27,19 @@ The report itemizes intended bearing fits and their exclusions. Ring-to-bore and
 - Cylinder geometry and engine performance ratings follow [BMW TIS 11 00](https://workshop-manuals.com/bmw/7_series_e32/750i_m70_sal/3_technical_data/11__engine_(m70)/0__engine_general/1_td__engine_in_general_m70_b_50/).
 - The rods, crankshaft and valve schedule follow the [BMW M70 training manual](https://www.meeknet.co.uk/E38/Pdf/M70traininginfo.pdf).
 - The even firing sequence agrees with the [1989 750iL service data](https://charm.li/BMW/1989/750iL%20%28E32%2F2%29%20V12-4988cc%205.0L%20SOHC%20%28M70%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Ignition%20System/Firing%20Order/).
+
+## Integrated delivery results
+
+The integrated 1,408-part assembly passed 100 numerical and geometry checks. The largest mathematical rod length residual was 8.53 × 10⁻¹⁴ mm. The seven collision categories passed across 7,501 candidate mesh pairs with 1,441 base poses and 240 additional refinement angles. No selected pair reported unintended contact or an unresolved interval. For records with `exactAtReportedSample` false, the distance is a bound from rejection or thresholding. It is unsafe to use that value as an actual BMW clearance.
+
+| Additional check | Reproduction | Result |
+|---|---|---|
+| Crankcase, oil pump, ignition and gas visualization | `npx tsx scripts/check-block.ts`, `npx tsx scripts/check-ignition.ts`, `npx tsx scripts/check-combustion.ts` | Passed. Includes 864 radial bore rays, chain and rotor continuity, wiring endpoints, all twelve cylinders' spark and valve gates, and deterministic particle restoration. |
+| Cam geometry | `npx tsx scripts/check-valvetrain.ts` | [Eight passes](reports/valvetrain.json). Four distinct bank and valve combinations, with maximum cam pad residual below 0.0006 mm. |
+| Front drive meshes | `npx tsx scripts/check-drives.ts` | [Six sampled groups](reports/drive-clearance.json). No observed intersections at 0.5° intervals. |
+| External induction | `npx tsx scripts/check-induction.ts` | [98 classified contacts](reports/induction.json) at zero degrees, covering port faces, seals, injector nozzles and electrical connectors. Zero unclassified crossings in this scope. |
+| Component display | `npx tsx scripts/check-display.ts` | [Passed](reports/display-benchmark.json). Instancing, merged geometry, picking, clipping, isolation, pose and visibility. |
+| GLB export | `npm run export` | [Both passed](reports/export.json). Reopened with glTF Transform and Three.js. Supplemental Khronos validator found zero errors and warnings. Metric static poses retain component metadata. |
+| UI and delivery | `npm run qa` and `node scripts/check-delivery.mjs` | [Browser controls](reports/browser.json) and [installed builds](reports/delivery.json) passed. No page or console errors in the recorded test. |
+
+The [performance report](PERFORMANCE.md) covers a Linux VM with software WebGL2. Physical phones, desktop GPU targets, Safari and long-duration GPU memory stress were not tested. Complete all-pairs interference, continuous belt and timing-chain contact and validation against measured combustion data remain outside the executed test suite. No failed assertion was waived.

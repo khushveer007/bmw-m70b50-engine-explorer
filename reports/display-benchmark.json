@@ -9,15 +9,15 @@
     "logicalCpus": 8
   },
   "inventory": {
-    "sourceMeshCount": 4510,
-    "displayMeshCount": 1034,
+    "sourceMeshCount": 4496,
+    "displayMeshCount": 1036,
     "instancedBatches": 217
   },
-  "setupMs": 105.008,
+  "setupMs": 188.521,
   "sync": {
     "frames": 300,
-    "medianMs": 0.694,
-    "p95Ms": 0.921
+    "medianMs": 1.002,
+    "p95Ms": 1.434
   },
   "scope": "Node CPU measurements. Source assembly update, actual WebGL commands, GPU time and frame rate are outside this benchmark."
 }

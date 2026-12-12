@@ -7,7 +7,6 @@ import type { Part } from './assembly'
 import { layout, icon, icons } from './layout'
 import { Telemetry } from './telemetry'
 import { Tree } from './tree'
-import { wrap } from './spec'
 
 const el=(id:string)=>document.getElementById(id)!
 const field=(id:string)=>el(id) as HTMLInputElement
@@ -94,7 +93,10 @@ function init(){
     setOn(el('teleButton'),which==='tele')
     if(which==='parts'||which==='inspector')tree.update(e.selected,e.hidden,e.systems,e.isolated)
     if(which==='tele')telemetry.update(state,e.cylinder)
-    e.resize();dirty=true
+    const before=e.width
+    e.resize()
+    if(before!==e.width&&!e.isolated)e.camera(e.rig.view,300)
+    dirty=true
   }
   for(const k of ['tele','parts','inspector'])on(k+'Close',()=>openDrawer(''))
   on('partsButton',()=>openDrawer(drawer==='parts'?'':'parts'))
@@ -236,11 +238,13 @@ function init(){
   const guide=el('guide') as HTMLDialogElement
   on('about',()=>{closeMenu();guide.showModal()})
   on('closeAbout',()=>guide.close())
+  on('screenOption',()=>{closeMenu();el('fullscreen').click()})
   on('fullscreen',async()=>{
     try{
+      if(document.body.classList.contains('theater')){document.body.classList.remove('theater');return}
       if(document.fullscreenElement)await document.exitFullscreen()
       else await document.documentElement.requestFullscreen()
-    }catch{document.body.classList.toggle('theater')}
+    }catch{document.body.classList.add('theater')}finally{e.resize();e.camera(e.rig.view,0)}
   })
   document.onfullscreenchange=()=>{
     const full=document.fullscreenElement
@@ -259,7 +263,7 @@ function init(){
   on('savePNG',savePNG)
   window.addEventListener('keydown',ev=>{
     if(guide.open||ev.ctrlKey||ev.metaKey||ev.altKey)return
-    if(ev.key==='Escape'){if(popup)closeMenu();else if(drawer)openDrawer('');else if(e.isolated)showAll();else inspect();return}
+    if(ev.key==='Escape'){if(document.body.classList.contains('theater'))el('fullscreen').click();else if(popup)closeMenu();else if(drawer)openDrawer('');else if(e.isolated)showAll();else inspect();return}
     if((ev.target as Element)?.matches('input,select,textarea'))return
     if(ev.code==='Space')play()
     else if(ev.key==='ArrowLeft'||ev.key==='ArrowRight')step((ev.key==='ArrowRight'?1:-1)*(ev.shiftKey?1:.5),ev.shiftKey)

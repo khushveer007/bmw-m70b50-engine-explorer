@@ -47,15 +47,15 @@ nav button.on:after{content:'';position:absolute;inset:auto 0 0;height:2px;backg
 .count{gap:10px;align-items:baseline;margin:6px 0 11px}
 .count span{font-size:50px;font-weight:430;line-height:1.08;letter-spacing:-2.4px;font-variant-numeric:tabular-nums}
 .count small{font-size:12px;font-weight:500;color:#a5abb1;letter-spacing:1px}
-.tach,.scale,dl>div{display:flex;align-items:end;justify-content:space-between}
+.tach,.scale,#hud dl>div{display:flex;align-items:end;justify-content:space-between}
 .tach b{width:2px;background:#52575c}
 .tach b:nth-last-child(-n+4){background:#98614b}
 .tach b.active{background:var(--amber)}
 .scale{font:10px var(--mono);color:#8b9199;margin-top:4px}
-dl{padding:15px 0;margin:18px 0 2px;display:grid;gap:11px;border-top:1px solid var(--fine);color:#9fa5ad;font-size:12px}
-dl>div{align-items:center}
-dt,dd{margin:0}
-dd{font:500 13px var(--mono);color:#e6e9ec}
+#hud dl{padding:15px 0;margin:18px 0 2px;display:grid;gap:11px;border-top:1px solid var(--fine);color:#9fa5ad;font-size:12px}
+#hud dl>div{align-items:center}
+#hud dt,#hud dd{margin:0}
+#hud dd{font:500 13px var(--mono);color:#e6e9ec}
 #firing{color:var(--amber)}
 #teleButton{height:32px;padding:0 10px;gap:9px;font-size:11.5px;font-weight:490;border-radius:5px;border:1px solid #ffffff20;color:#cdd2d8}
 #teleButton svg:last-child{color:#8d939b;margin-left:4px}
@@ -245,5 +245,26 @@ article kbd{font:12px var(--mono);color:#fff}
 #stage.open #orientation,#stage.open #tools,#stage.open .hints{display:none}
 #stage.open #scene{width:calc(100% - 340px)}
 #stage.open #context{left:calc(50% - 166px)}
-@media(max-width:1070px){#stage.open #hud,#stage.open #banks{display:none}}
+@media(max-width:1370px){#stage.open #hud,#stage.open #banks{display:none}}
 @media(max-width:760px){#stage.open #scene{width:100%}#stage.open #context{display:none}}
+
+@media(min-width:761px){
+  #stage.open #hud{width:146px}
+  #stage.open #banks{width:166px}
+}
+@media(max-width:1200px) and (min-width:761px){
+  #stage:not(.open) #scene{margin-left:24px;width:calc(100% - 24px)}
+}
+@media(max-width:975px) and (min-width:761px){
+  #stage:not(.open) #scene{margin-left:106px;width:calc(100% - 170px)}
+}
+@media(max-width:1140px){nav button{gap:5px}nav button svg{width:15px}}
+@media(max-height:680px){#hud{top:16px}#banks{bottom:14px}#hud dl{margin-top:8px;gap:7px;padding:9px 0}}
+@media(max-height:630px){#banks .eyebrow{display:none}}
+
+#screenOption{display:none}
+@media(max-width:660px){#screenOption{display:flex}}
+.theater #app {grid-template-rows:0 minmax(0,1fr) 0}
+.theater header,.theater footer{visibility:hidden}
+.theater #screenOption{display:flex}
+@media(max-width:450px){#hud .count span{font-size:25px}}

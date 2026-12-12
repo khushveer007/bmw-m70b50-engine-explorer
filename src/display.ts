@@ -190,12 +190,12 @@ export class Display {
     else this.copyMatrices();
   }
 
-  pick(raycaster: Raycaster, planes: Plane[] = []): Part | undefined {
+  pick(raycaster: Raycaster, planes: Plane[] = [], applies: (part: Part) => boolean = () => true): Part | undefined {
     this.hits.length = 0;
     raycaster.intersectObjects(this.visibleSources, false, this.hits);
     for (const hit of this.hits) {
-      if (planes.some(plane => plane.distanceToPoint(hit.point) < -1e-7)) continue;
       const owner = this.owners.get(hit.object);
+      if (owner && planes.length && applies(owner) && planes.some(plane => plane.distanceToPoint(hit.point) < -1e-7)) continue;
       if (owner) return owner;
     }
   }

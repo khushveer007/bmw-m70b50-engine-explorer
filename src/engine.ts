@@ -26,7 +26,7 @@ export class Engine{
   private originals:{mesh:T.Mesh,part:Part,mat:T.MeshStandardMaterial}[]=[]
   private highlighter=new T.MeshStandardMaterial({color:0xffad38,metalness:.57,roughness:.37,emissive:0x391400})
   private shell=new T.MeshBasicMaterial({color:0xb2cadb,transparent:true,opacity:.115,depthWrite:false,blending:T.NormalBlending})
-  private line=new T.MeshBasicMaterial({color:0xbdc7d2,wireframe:true,transparent:true,opacity:.25,depthWrite:false})
+  private line=new T.MeshBasicMaterial({color:0x96a5b4,wireframe:true,depthWrite:false})
   private clip=new Map<T.Material,T.MeshStandardMaterial>()
   private shadow:T.Mesh
   private grid:T.GridHelper
@@ -79,6 +79,18 @@ export class Engine{
         if(inners.has(part.system)&&!this.exposed(part))o.visible=false
       }
     })
+    // Only fixed opaque geometry can share a colour and depth buffer on CPU WebGL.
+    // A non-integral reference pose identifies accessory descendants and moving fasteners.
+    if(this.software){
+      const initial=this.originals.map(({mesh})=>mesh.matrixWorld.clone())
+      this.model.update(simulate(87.25))
+      this.originals.forEach(({mesh,part},i)=>{
+        if(!mesh.matrixWorld.equals(initial[i])||inners.has(part.system)||part.system==='sump'&&/rotor|chain/.test(part.name))mesh.layers.set(1)
+      })
+      this.model.update(this.currentState)
+      this.rig.camera.layers.enable(1)
+      this.scene.traverse(o=>{if(o instanceof T.Light)o.layers.enable(1)})
+    }
     this.display=new Display(this.model)
     this.scene.add(this.display.root,this.combustion.root)
     const ground=new T.MeshBasicMaterial({transparent:true,depthWrite:false,color:0x000000})
@@ -99,8 +111,9 @@ export class Engine{
     canvas.addEventListener('pointerup',e=>{
       if(e.button||performance.now()-time>700||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
       const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+      ray.layers.enable(1)
       ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),this.rig.camera)
-      const hit=this.display.pick(ray,this.mode==='cutaway'?[cutPlane]:[])
+      const hit=this.display.pick(ray,this.mode==='cutaway'?[cutPlane]:[],p=>this.clippedIds.has(p.id))
       this.onSelect(hit)
     })
     this.resize()
@@ -121,11 +134,12 @@ export class Engine{
     if(this.isolated){this.focus(this.isolated,ms,views[view]);return}
     const perspective=view==='Perspective'
     const dir=new T.Vector3(...views[view])
-    let height=perspective?967:(view==='Front'||view==='Rear')?780:865
+    let height=perspective?967:945
     let width=perspective?1110:(view==='Front'||view==='Rear')?844:960
-    const target=new T.Vector3(0,78,57)
+    const target=new T.Vector3(0,perspective?78:114,view==='Top'?72:57)
+    if(view==='Top')height=1090
     if(this.mode==='exploded'){
-      height+=this.explode*610; width+=this.explode*570
+      height+=this.explode*640; width+=this.explode*700
       target.y+=this.explode*55
     }
     if(this.mode==='crank'){
@@ -138,10 +152,16 @@ export class Engine{
     }
     if(this.mode==='single'||this.mode==='combustion'){
       const s=side(this.cylinder),gas=this.mode==='combustion'
-      target.set(s*(gas?29:83),gas?180:128,cylZ(this.cylinder))
-      height=gas?529:450;width=gas?618:340
+      target.set(s*(gas?29:83),gas?150:118,cylZ(this.cylinder))
+      height=gas?594:497;width=gas?618:340
       if(perspective)dir.set(-s*.38,.165,1)
     }
+    if(!perspective){
+      if(this.mode==='crank'){height=810;width=875}
+      if(this.mode==='valves'){height=860;width=926}
+      if(this.mode==='combustion'){height=650;width=670}
+    }
+    if(this.width<=760&&this.rig.camera.aspect>.95)height*=1.22
     const dist=Math.max(height,width/this.rig.camera.aspect)/2/Math.tan(this.rig.camera.fov*Math.PI/360)
     this.rig.fly(target,dir,dist,ms)
     this.dirty=true
@@ -190,10 +210,10 @@ export class Engine{
         if(s==='sump'&&/chain|rotor|pickup|pump|grid|scavenge|oil volume/.test(p.name))return false
       }
     }else if(m==='crank')return s==='crank'||s==='rods'||s==='pistons'
-    else if(m==='valves')return s==='valves'||s==='cams'||s==='timing'||p.name.startsWith('Spark plug')
+    else if(m==='valves')return s==='valves'||s==='cams'||s==='timing'||/^Spark plug [0-9]/.test(p.name)
     else if(m==='single'||m==='combustion'){
       if(p.name==='Crankpin '+((this.cylinder-1)%6+1))return true
-      return p.cylinder===this.cylinder&&(cylinders.has(s)||p.name.startsWith('Spark plug')||
+      return p.cylinder===this.cylinder&&(cylinders.has(s)||/^Spark plug [0-9]/.test(p.name)||
         (m==='combustion'&&(p.name.startsWith('Intake runner')||p.name.startsWith('Exhaust runner'))))
     }else if(m==='transparent')return inners.has(s)||['block','heads','covers','sump','intake','accessories'].includes(s)
     else if(m==='wire'&&this.distant)return !inners.has(s)
@@ -233,7 +253,7 @@ export class Engine{
     this.lastUpdate=t
     const dynamic=motion||this.moving
     const low=dynamic&&!force
-    const changeLOD=(this.rig.orbit.getDistance()>2900||this.width<540)&&!this.isolated
+    const changeLOD=(this.rig.orbit.getDistance()>3150||(dynamic&&this.width<540))&&!this.isolated
     if(changeLOD!==this.distant){this.distant=changeLOD;this.refresh()}
     const moved=s.totalAngle!==this.currentState.totalAngle
     if(!force&&!moved&&!this.dirty&&!cameraMoved&&low===this.low&&!this.autoOrbit)return
@@ -248,13 +268,17 @@ export class Engine{
     this.shadow.visible=!this.isolated&&['assembled','running','exploded','cutaway','transparent'].includes(this.mode)&&this.rig.camera.position.y>-150
     this.shadow.position.y=-212-this.explode*180
     this.grid.position.y=this.shadow.position.y-2
-    this.grid.visible=this.gridVisible&&!this.isolated&&this.rig.camera.position.y>-180
+    this.grid.visible=this.gridVisible&&this.mode!=='wire'&&!this.isolated&&this.rig.camera.position.y>-180
     r.shadowMap.needsUpdate=this.redraw||this.low!==low||(!low&&moved)||(!this.software&&moved)
+    this.film.cacheFixed=low&&this.software&&motion&&!cameraMoved&&!this.moving&&
+      !this.isolated&&!this.selected&&!this.hidden.size&&!this.systems.size&&(this.mode==='running'||this.mode==='assembled')
+    if(this.redraw||this.dirty||!this.film.cacheFixed)this.film.cacheValid=false
     this.redraw=this.dirty=false
     this.low=low
     this.rig.camera.near=Math.min(55,Math.max(1,this.rig.orbit.getDistance()*.025))
     this.rig.camera.far=this.rig.orbit.getDistance()+2700;this.rig.camera.updateProjectionMatrix()
     r.info.reset()
+    this.film.wire=this.mode==='wire'
     this.film.render(r,this.scene,this.rig.camera,this.rig.orbit.getDistance(),!low||(!this.software&&this.width>760))
     this.onDraw()
   }

@@ -17,7 +17,7 @@
   "adaptiveAngles": 240,
   "minRefinedStepDeg": 0.03125,
   "totalMeshPairs": 7501,
-  "runSeconds": 149.146608599,
+  "runSeconds": 237.873587261,
   "contactAllowances": [
     "Bearing shells and journals share pressurized clearances. The crank bore joins are excluded only at the same nominal journal, with corresponding axes and widths checked separately.",
     "A rod can rotate on its own journal and wrist pin. Crank web versus rod side faces and opposing rods remain in scope.",
@@ -54,7 +54,7 @@
       "pairsInContact": 0,
       "unresolvedIntervals": 0,
       "initialPoseClosedMeshPairsTested": 50,
-      "narrowPhaseQueries": 79895,
+      "narrowPhaseQueries": 79824,
       "minimumSampledClearanceMm": 0.3125,
       "exactAtReportedSample": false,
       "minimumAtCrankDegrees": 0,
@@ -76,7 +76,7 @@
       "pairsInContact": 0,
       "unresolvedIntervals": 0,
       "initialPoseClosedMeshPairsTested": 240,
-      "narrowPhaseQueries": 352974,
+      "narrowPhaseQueries": 352768,
       "minimumSampledClearanceMm": 0.11712985812247398,
       "exactAtReportedSample": true,
       "minimumAtCrankDegrees": 120,
@@ -98,7 +98,7 @@
       "pairsInContact": 0,
       "unresolvedIntervals": 0,
       "initialPoseClosedMeshPairsTested": 232,
-      "narrowPhaseQueries": 431009,
+      "narrowPhaseQueries": 430724,
       "minimumSampledClearanceMm": 0.4375,
       "exactAtReportedSample": false,
       "minimumAtCrankDegrees": 0,
@@ -120,7 +120,7 @@
       "pairsInContact": 0,
       "unresolvedIntervals": 0,
       "initialPoseClosedMeshPairsTested": 86,
-      "narrowPhaseQueries": 246247,
+      "narrowPhaseQueries": 246076,
       "minimumSampledClearanceMm": 0.2,
       "exactAtReportedSample": false,
       "minimumAtCrankDegrees": 0,
@@ -164,7 +164,7 @@
       "pairsInContact": 0,
       "unresolvedIntervals": 0,
       "initialPoseClosedMeshPairsTested": 51,
-      "narrowPhaseQueries": 66448,
+      "narrowPhaseQueries": 66450,
       "minimumSampledClearanceMm": 0.4537130325362,
       "exactAtReportedSample": false,
       "minimumAtCrankDegrees": 0,
@@ -198,5 +198,5 @@
       "nearContacts": []
     }
   ],
-  "workers": 5
+  "workers": 4
 }

@@ -1,0 +1,90 @@
+{
+  "browser": "160.0.8195.19",
+  "results": [
+    {
+      "label": "WebGL2 assembly",
+      "value": true
+    },
+    {
+      "label": "Paused and advanced",
+      "value": true
+    },
+    {
+      "label": "Reverse set",
+      "value": true
+    },
+    {
+      "label": "Max RPM",
+      "value": true
+    },
+    {
+      "label": "Slowest speed",
+      "value": true
+    },
+    {
+      "label": "Firing step to seven",
+      "value": true
+    },
+    {
+      "label": "Half-degree reverse",
+      "value": true
+    },
+    {
+      "label": "Firing step to one",
+      "value": true
+    },
+    {
+      "label": "Timeline 720 endpoint",
+      "value": true
+    },
+    {
+      "label": "Telemetry graph",
+      "value": true
+    },
+    {
+      "label": "Graph seek",
+      "value": true
+    },
+    {
+      "label": "Viewport part picking",
+      "value": "Intake runner 1"
+    },
+    {
+      "label": "Search hierarchy",
+      "value": true
+    },
+    {
+      "label": "Inspection",
+      "value": true
+    },
+    {
+      "label": "Isolate",
+      "value": true
+    },
+    {
+      "label": "Exploded pose reassembly",
+      "value": true
+    },
+    {
+      "label": "Adjustable section",
+      "value": true
+    },
+    {
+      "label": "Assembly reset",
+      "value": true
+    },
+    {
+      "label": "Rear preset",
+      "value": true
+    },
+    {
+      "label": "Two model exports",
+      "value": true
+    },
+    {
+      "label": "Mobile tap and cylinder selection",
+      "value": true
+    }
+  ],
+  "errors": []
+}

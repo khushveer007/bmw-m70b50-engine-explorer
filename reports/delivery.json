@@ -1,0 +1,42 @@
+[
+  {
+    "title": "portable",
+    "resolution": [
+      1366,
+      551
+    ],
+    "pixel": [
+      22,
+      23,
+      24,
+      255
+    ],
+    "width": 1366,
+    "downloads": [
+      "./public/models/assembled.glb",
+      "./public/models/exploded.glb"
+    ],
+    "downloaded": "assembled.glb",
+    "errors": []
+  },
+  {
+    "title": "production",
+    "resolution": [
+      1366,
+      551
+    ],
+    "pixel": [
+      22,
+      23,
+      24,
+      255
+    ],
+    "width": 1366,
+    "downloads": [
+      "./models/assembled.glb",
+      "./models/exploded.glb"
+    ],
+    "downloaded": "BMW-M70B50-assembled.glb",
+    "errors": []
+  }
+]

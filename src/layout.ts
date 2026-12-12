@@ -107,6 +107,7 @@ export function layout(){
   <div class="popup" id="options" hidden>
     <div class="eyebrow">Display</div>
     ${line('Ground grid',Grid2x2,'id="grid"')}${line('Turntable',Orbit,'id="spin"')}${line('Cinematic focus',Video,'id="cinema"')}
+    ${line('Fullscreen',Maximize,'id="screenOption"')}
     <label class="exposure">Exposure <input aria-label="Exposure" id="exposure" type="range" min=".2" max="1.2" step=".01" value=".54"></label>
     ${line('Controls & model data',Info,'id="about"')}
   </div>

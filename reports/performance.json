@@ -1,0 +1,333 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "AMD EPYC 9J14 96-Core Processor",
+  "virtualCPUs": 8,
+  "kernel": "7.0.0-1017-oracle",
+  "method": "SwiftShader WebGL2 completed draws. 3 warmup and 18 measured frames with synchronous one-pixel readback. Excludes vsync wait and DOM updates.",
+  "records": [
+    {
+      "mode": "assembled",
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "mobileEmulation": false,
+      "liveAssembled": {
+        "elapsedMs": 1769.0999999642372,
+        "advancedFrames": 32,
+        "renderedFps": 18.088293482927416,
+        "source": "Browser animation callbacks with real controls and DOM updates, 700 RPM, 0.025×"
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1280,
+        583
+      ],
+      "draw": {
+        "frame": 200,
+        "calls": 89,
+        "triangles": 107262,
+        "points": 0,
+        "lines": 0
+      },
+      "times": [
+        58.200000047683716,
+        55.89999997615814,
+        54.5,
+        54.80000001192093,
+        55.799999952316284,
+        53.60000002384186,
+        56.89999997615814,
+        53.80000001192093,
+        53.700000047683716,
+        52.799999952316284,
+        55.30000001192093,
+        53.59999996423721,
+        52.89999997615814,
+        53.5,
+        53.80000001192093,
+        52.80000001192093,
+        52.89999997615814,
+        53.60000002384186
+      ],
+      "viewport": [
+        1280,
+        583
+      ],
+      "buffer": [
+        922,
+        420
+      ],
+      "meanMs": 54.35555555423101,
+      "medianMs": 53.80000001192093,
+      "p95Ms": 58.200000047683716,
+      "completedFramesPerSecond": 18.39738348368625
+    },
+    {
+      "mode": "crank",
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "mobileEmulation": false,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1280,
+        583
+      ],
+      "draw": {
+        "frame": 242,
+        "calls": 68,
+        "triangles": 494167,
+        "points": 0,
+        "lines": 72
+      },
+      "times": [
+        186.5,
+        184.69999998807907,
+        184.30000001192093,
+        183.5,
+        184.19999998807907,
+        184.60000002384186,
+        186.39999997615814,
+        184.0999999642372,
+        183.30000001192093,
+        185.19999998807907,
+        201.5,
+        212.5,
+        224.5999999642372,
+        237.60000002384186,
+        214.4000000357628,
+        207.30000001192093,
+        220.10000002384186,
+        251
+      ],
+      "viewport": [
+        1280,
+        583
+      ],
+      "buffer": [
+        922,
+        420
+      ],
+      "meanMs": 200.87777777844005,
+      "medianMs": 186.5,
+      "p95Ms": 251,
+      "completedFramesPerSecond": 4.978151446413147
+    },
+    {
+      "mode": "single",
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "mobileEmulation": false,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1280,
+        583
+      ],
+      "draw": {
+        "frame": 284,
+        "calls": 62,
+        "triangles": 67855,
+        "points": 0,
+        "lines": 72
+      },
+      "times": [
+        48.19999998807907,
+        51.10000002384186,
+        46.19999998807907,
+        47.09999996423721,
+        47.5,
+        52.89999997615814,
+        50,
+        42.80000001192093,
+        46.5,
+        45.30000001192093,
+        44.30000001192093,
+        51.30000001192093,
+        44,
+        46.89999997615814,
+        45.299999952316284,
+        45.60000002384186,
+        48.5,
+        57.5
+      ],
+      "viewport": [
+        1280,
+        583
+      ],
+      "buffer": [
+        922,
+        420
+      ],
+      "meanMs": 47.833333330021965,
+      "medianMs": 47.09999996423721,
+      "p95Ms": 57.5,
+      "completedFramesPerSecond": 20.905923346394992
+    },
+    {
+      "mode": "assembled",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobileEmulation": true,
+      "liveAssembled": {
+        "elapsedMs": 1085.8999999761581,
+        "advancedFrames": 32,
+        "renderedFps": 29.46864352214991,
+        "source": "Browser animation callbacks with real controls and DOM updates, 700 RPM, 0.025×"
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        780,
+        1252
+      ],
+      "draw": {
+        "frame": 200,
+        "calls": 62,
+        "triangles": 104462,
+        "points": 0,
+        "lines": 0
+      },
+      "times": [
+        27.899999976158142,
+        28.700000047683716,
+        28.80000001192093,
+        28.900000035762787,
+        29.099999964237213,
+        28.80000001192093,
+        29.600000023841858,
+        28.600000023841858,
+        28.399999976158142,
+        28.5,
+        29,
+        28.5,
+        28.100000023841858,
+        28.299999952316284,
+        28.69999998807907,
+        27.399999976158142,
+        28.299999952316284,
+        28.399999976158142
+      ],
+      "viewport": [
+        390,
+        626
+      ],
+      "buffer": [
+        281,
+        451
+      ],
+      "meanMs": 28.555555552244186,
+      "medianMs": 28.600000023841858,
+      "p95Ms": 29.600000023841858,
+      "completedFramesPerSecond": 35.01945525697923
+    },
+    {
+      "mode": "crank",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobileEmulation": true,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        780,
+        1252
+      ],
+      "draw": {
+        "frame": 242,
+        "calls": 62,
+        "triangles": 471767,
+        "points": 0,
+        "lines": 72
+      },
+      "times": [
+        87.09999996423721,
+        85.30000001192093,
+        85.10000002384186,
+        86.20000004768372,
+        87.40000003576279,
+        86.30000001192093,
+        86.19999998807907,
+        85.90000003576279,
+        87.79999995231628,
+        86.5,
+        86.30000001192093,
+        87.20000004768372,
+        87.69999998807907,
+        87,
+        86.30000001192093,
+        86.30000001192093,
+        86.59999996423721,
+        86.30000001192093
+      ],
+      "viewport": [
+        390,
+        626
+      ],
+      "buffer": [
+        281,
+        451
+      ],
+      "meanMs": 86.52777778440051,
+      "medianMs": 86.30000001192093,
+      "p95Ms": 87.79999995231628,
+      "completedFramesPerSecond": 11.55698234261464
+    },
+    {
+      "mode": "single",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobileEmulation": true,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        780,
+        1252
+      ],
+      "draw": {
+        "frame": 284,
+        "calls": 48,
+        "triangles": 62927,
+        "points": 0,
+        "lines": 72
+      },
+      "times": [
+        24.5,
+        24.399999976158142,
+        24.400000035762787,
+        23.80000001192093,
+        24,
+        24.900000035762787,
+        25.400000035762787,
+        24.299999952316284,
+        24.69999998807907,
+        24.30000001192093,
+        23.69999998807907,
+        25.30000001192093,
+        24.599999964237213,
+        24.599999964237213,
+        25,
+        24.5,
+        24,
+        23.899999976158142
+      ],
+      "viewport": [
+        390,
+        626
+      ],
+      "buffer": [
+        281,
+        451
+      ],
+      "meanMs": 24.461111108462017,
+      "medianMs": 24.5,
+      "p95Ms": 25.400000035762787,
+      "completedFramesPerSecond": 40.88121735623295
+    }
+  ]
+}

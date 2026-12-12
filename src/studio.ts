@@ -130,6 +130,20 @@ export class Film {
       #include <colorspace_fragment>
     }`})
   private quad=new FullScreenQuad(this.shader)
+  private depthPass=new T.MeshBasicMaterial({color:0x151b21,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2})
+  // Reuse static surfaces on software WebGL only. The depth test still resolves
+  // each moving triangle against the static parts from the exact same camera.
+  private fixed=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1)})
+  private copy=new T.ShaderMaterial({
+    uniforms:{rgba:{value:this.fixed.texture},depth:{value:this.fixed.depthTexture}},
+    vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:'uniform sampler2D rgba,depth;varying vec2 p;void main(){gl_FragColor=texture2D(rgba,p);gl_FragDepth=texture2D(depth,p).r;}',
+    depthFunc:T.AlwaysDepth,depthWrite:true,depthTest:true
+  })
+  private passthrough=new FullScreenQuad(this.copy)
+  cacheFixed=false
+  cacheValid=false
+  wire=false
   cinematic=false
   exposure=.54
   render(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,focus:number,high:boolean){
@@ -144,8 +158,30 @@ export class Film {
     u.nf.value.set(camera.near,camera.far)
     u.lens.value=size.y*.5/Math.tan(camera.fov*Math.PI/360)
     u.occlusion.value=high?1:0
-    renderer.setRenderTarget(this.target);renderer.render(scene,camera)
+    const mask=camera.layers.mask
+    if(this.cacheFixed){
+      if(!this.cacheValid||this.fixed.width!==size.x||this.fixed.height!==size.y){
+        this.fixed.setSize(size.x,size.y)
+        renderer.setRenderTarget(this.fixed)
+        camera.layers.set(0)
+        renderer.render(scene,camera)
+        this.cacheValid=true
+      }
+      renderer.setRenderTarget(this.target)
+      this.passthrough.render(renderer)
+      renderer.autoClear=false
+      camera.layers.set(1)
+    }else renderer.setRenderTarget(this.target)
+    if(this.wire){
+      scene.overrideMaterial=this.depthPass
+      renderer.render(scene,camera)
+      scene.overrideMaterial=null
+      renderer.autoClear=false
+    }
+    renderer.render(scene,camera)
+    camera.layers.mask=mask
+    renderer.autoClear=true
     renderer.setRenderTarget(null);this.quad.render(renderer)
   }
-  dispose(){this.target.dispose();this.shader.dispose();this.quad.dispose()}
+  dispose(){this.fixed.dispose();this.passthrough.dispose();this.copy.dispose();this.depthPass.dispose();this.target.dispose();this.shader.dispose();this.quad.dispose()}
 }
