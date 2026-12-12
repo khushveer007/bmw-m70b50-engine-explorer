@@ -1,0 +1,62 @@
+{
+  "pass": true,
+  "stepDeg": 0.5,
+  "sampleCount": 1440,
+  "rpm": 6000,
+  "maximumLiftMm": 10.6,
+  "coverage": "Cam/pad, tip/pad and coil constraints checked for all 24 valves. Mesh intersections checked for four unique bank and valve type pairs.",
+  "contactAllowance": "Valve seat includes a 0.06 mm numerical visualization offset. Nominal cam/pad tangency is measured as geometric radius residual.",
+  "results": [
+    {
+      "name": "Lobe to curved follower contact radius",
+      "measured": 0.0005937648143259366,
+      "expectation": 0,
+      "toleranceMm": 0.01,
+      "pass": true
+    },
+    {
+      "name": "Valve tip to follower plane",
+      "measured": 1.3644640972643174e-13,
+      "expectation": 0,
+      "toleranceMm": 0.01,
+      "pass": true
+    },
+    {
+      "name": "Spring lower seat and retainer stroke residual",
+      "measured": 0.0000018761103248721156,
+      "expectation": 0,
+      "toleranceMm": 0.01,
+      "pass": true
+    },
+    {
+      "name": "Minimum adjacent coil clearance",
+      "measured": 0.5401483405638414,
+      "expectation": ">0 mm",
+      "pass": true
+    },
+    {
+      "name": "Minimum contact setback from rocker pad edge",
+      "measured": 1.1977290082129732,
+      "expectation": ">=0.28 rad",
+      "pass": true
+    },
+    {
+      "name": "Poppet vs casting collision samples",
+      "measured": 0,
+      "expectation": 0,
+      "pass": true
+    },
+    {
+      "name": "Poppet vs valve seat collision samples",
+      "measured": 0,
+      "expectation": 0,
+      "pass": true
+    },
+    {
+      "name": "Cam lobe vs rocker body collision samples",
+      "measured": 0,
+      "expectation": 0,
+      "pass": true
+    }
+  ]
+}

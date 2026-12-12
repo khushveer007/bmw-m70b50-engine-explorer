@@ -299,18 +299,17 @@ function valveSeat(a: Assembly, head: ReturnType<Assembly['group']>, n: number, 
   seat.position.set(...data.face)
   seat.rotation.z = data.angle
 
-  // The 45° face is offset 0.035 mm from the nominal poppet for sampled mesh contact.
-  // The insert and throat continue behind the lapped surface.
+  // The visual seat uses a 0.06 mm nominal offset to avoid tessellation contact at zero lift.
   const serviceRadius = (intake ? 41.5 : 34.6) / 2
-  const seatStart = 1 + valveR - serviceRadius
+  const seatStart = 1 + valveR - serviceRadius + 0.06
   const radialWidth = (intake ? 1.65 : 2) / Math.sqrt(2)
   const inside = serviceRadius - radialWidth
   const seatProfile: [number, number][] = [
-    [serviceRadius + 0.3, seatStart - 0.38],
-    [inside + 0.035, seatStart + radialWidth],
-    [valveR - 3.75, 5.35], [valveR - 3.78, 6.24], [valveR + 2.8, 6.24],
-    [valveR + 2.8, 1.85], [valveR + 1.92, 0.82],
-    [serviceRadius + 0.3, seatStart - 0.38],
+    [valveR + 0.65, 0.3], [valveR + 0.085, 1.04],
+    [serviceRadius, seatStart], [inside, seatStart + radialWidth],
+    [valveR - 3.75, 5.35], [valveR - 3.78, 6.24], [valveR + 3.0, 6.24],
+    [valveR + 3.0, 1.85], [valveR + 1.92, 0.62],
+    [valveR + 0.65, 0.3],
   ]
   a.mesh(seat, turned(seatProfile.reverse(), 40), 'iron')
 }
@@ -524,6 +523,9 @@ function buildValve(a: Assembly, bank: ReturnType<Assembly['group']>, head: Retu
     spring.position.copy(face).addScaledVector(axis, springBase)
     spring.rotation.z = data.angle
     spring.userData.installedHeight = springHeight
+    spring.userData.wireRadius = wire
+    spring.userData.turns = turns
+    spring.userData.coilRadius = radius
     const { tube, compress } = coil(radius, wire, turns, direction)
     const mesh = a.mesh(spring, tube, name === 'inner' ? 'steel' : 'dark')
     mesh.userData.feature = 'valve-spring'
@@ -552,14 +554,14 @@ function buildValve(a: Assembly, bank: ReturnType<Assembly['group']>, head: Retu
   const top = D.cam - camBaseRadius - design.pivot.y
   const tipDistance = Math.abs(tipX)
   const rockerOutline: [number, number][] = [
-    [-5.9, -1.0], [0.7, -3.8], [17.6, -4.6],
-    [32.4, -5.5], [tipDistance - 2.5, -1.2], [tipDistance + 5, -0.7],
-    [tipDistance + 6, 4.3], [tipDistance + 2.5, 5.5],
-    [34.5, top - 2.5], [33.6, top - 1.6], [18, top - 1.6],
-    [16, top - 3.6], [9.7, 4.8], [-4.8, 4.8],
+    [-5.9, -0.8], [1, -4.3], [12, -6.0], [18, -8.75], [26, -10.8],
+    [33, -8.2], [40, -5.65], [tipDistance - 1.5, -1.55], [tipDistance + 5, -0.68],
+    [tipDistance + 5.9, 3.0], [tipDistance + 2.25, 5.0], [39.6, 0.8],
+    [33.0, top - 5.7], [29.0, top - 5.55], [25.0, top - 5.3], [21.0, top - 5.55],
+    [17.0, top - 5.6], [12.0, -2.05], [6.0, 2.7], [-4.4, 3.3],
   ]
   const rockerShape = poly(rockerOutline.map(([x, y]) => [x * localSign, y]))
-  hole(rockerShape, oc * 0.52, 0.1, 6.5, 1.58)
+  hole(rockerShape, oc, Math.min(-7.5, top - 7.2), 3.15, 0.8)
   a.mesh(rocker, extrusion(rockerShape, rockerWidth, 0.55).translate(0, 0, -rockerWidth / 2), 'iron')
   const padArc = Array.from({ length: 33 }, (_, i) => {
     const theta = 0.28 + (Math.PI - 0.56) * i / 32
