@@ -1,4 +1,5 @@
 import { BufferGeometry, CatmullRomCurve3, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, Path, Shape, Vector3 } from 'three'
+import { Brush, Evaluator, SUBTRACTION } from 'three-bvh-csg'
 import { FontLoader, type FontData } from 'three/addons/loaders/FontLoader.js'
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
 import fontJson from 'three/examples/fonts/helvetiker_bold.typeface.json'
@@ -93,6 +94,26 @@ function lettering(a:Assembly,g:Group,s:number,x:number,y:number){
   a.mesh(g,text,'machined',[x,y,0])
 }
 
+// On the inner plenum wall, subtract the six runner bores along their local tangents.
+function socketedShell(raw:BufferGeometry,bank:number,x:number,y:number){
+  const cut=new Evaluator()
+  cut.useGroups=false
+  cut.attributes=['position','normal']
+  let shell=new Brush(raw)
+  for(let i=0;i<6;i++){
+    const path=runnerPath(i+(bank<0?1:7))
+    const end=new Vector3(...path.at(-1)!)
+    const axis=end.clone().sub(new Vector3(...path.at(-2)!)).normalize()
+    const hole=new Brush(new CylinderGeometry(20.4,20.4,62,32))
+    hole.position.copy(end).addScaledVector(axis,-9).sub(new Vector3(x,y,0))
+    hole.quaternion.setFromUnitVectors(yAxis,axis)
+    hole.updateMatrixWorld(true);shell.updateMatrixWorld(true)
+    const next=cut.evaluate(shell,hole,SUBTRACTION)
+    for(const tool of [shell,hole]){tool.disposeCacheData();tool.geometry.dispose()}
+    shell=next
+  }
+  return shell.geometry
+}
 function plenum(a:Assembly,s:number){
   const b=-s, x=s*264, y=344
   const unit=a.part('intake','Intake plenum · '+name(b),'aluminum',
@@ -104,7 +125,7 @@ function plenum(a:Assembly,s:number){
   const shell=section(86,78,18)
   const cavity=section(77,69,14)
   shell.holes.push(cavity)
-  const body=extrude(shell,537,1)
+  const body=socketedShell(extrude(shell,537,1),b,x,y)
   a.mesh(unit,body,'aluminum')
   const end=section(85,77,16)
   a.mesh(unit,extrude(end,6,1.4),'aluminum',[0,0,-271])
@@ -133,7 +154,7 @@ function plenum(a:Assembly,s:number){
     'Connects the vacuum branch to manifold pressure.',[s*18,17,-43],{parent:unit})
   a.cyl(cap,'brass',8,8,[0,0,-279],'z',6)
   a.ring(cap,'brass',5.5,3.4,16,[0,0,-290],'z',20,.4)
-  a.tube(cap,'rubber',[[0,0,-296],[0,-1,-310],[-s*30,-34,-318],[-s*71,-56,-304],[-s*85,-59,-269]],5.5)
+  a.tube(cap,'rubber',[[0,0,-296],[0,-1,-310],[-s*30,-34,-318],[-s*77,-42,-322],[-s*103,-66,-319],[-s*139,-73,-303]],5.5)
   const throttle=a.part('intake','Electronic throttle · '+name(b),'machined',
     'A motor sets butterfly angle for the bank under electronic throttle control.',
     [s*147,172,87],{bank:b,dimensions:'Ø64 mm estimated throat',relation:'Intake plenum and EML actuator'})
@@ -153,12 +174,12 @@ function plenum(a:Assembly,s:number){
   a.cyl(flap,'steel',3.8,78,[0,0,36],'x',16)
   const motor=a.part('intake','Throttle actuator · '+name(b),'black','Drives the plate through its reduction housing.',
     [-s*34,8,0],{parent:throttle})
-  a.box(motor,'cast',[26,54,56],[-s*43,6,30],7)
-  a.cyl(motor,'black',20,65,[-s*84,5,29],'x')
-  a.cyl(motor,'dark',19,7,[-s*117,5,29],'x')
-  for(const dx of [56,62,108])a.ring(motor,'brushed',21.4,19,3.6,[-s*dx,5,29],'x',32,.55)
-  a.box(motor,'plastic',[21,13,19],[-s*120,7,28],2)
-  a.tube(motor,'rubber',[[-s*130,7,28],[-s*145,13,29],[-s*155,11,-26],[-s*189,-38,-48]],4)
+  a.box(motor,'cast',[26,54,56],[-s*43,13,30],7)
+  a.cyl(motor,'black',20,65,[-s*84,22,29],'x')
+  a.cyl(motor,'dark',19,7,[-s*117,22,29],'x')
+  for(const dx of [56,62,108])a.ring(motor,'brushed',21.4,19,3.6,[-s*dx,22,29],'x',32,.55)
+  a.box(motor,'plastic',[21,13,19],[-s*120,22,28],2)
+  a.tube(motor,'rubber',[[-s*130,22,28],[-s*148,22,28],[-s*168,9,2],[-s*173,-17,-2],[-s*179,-34,-10]],4)
   const elbow=a.part('intake','Air inlet bellows · '+name(b),'rubber',
     'Couples the throttle inlet to the vehicle air-meter duct and accommodates engine movement.',
     [s*80,41,65],{parent:throttle,dimensions:'Ø65 mm nominal modeled opening'})
@@ -179,6 +200,7 @@ function trim(a:Assembly){
   const panel=a.part('covers','Central acoustic cover','black',
     'Shields the injection rails and wiring in the valley. Its raised ribs run along the engine axis.',
     [0,290,-7],{dimensions:'198 × 575 mm estimated plan',relation:'Fuel rails · intake manifolds'})
+  panel.position.y=6
   const shell=new Shape()
   shell.moveTo(-101,376);shell.lineTo(-98,404)
   shell.quadraticCurveTo(-97,411,-91,414);shell.lineTo(-62,429);shell.quadraticCurveTo(-58,431,-50,431)
@@ -227,11 +249,12 @@ function injection(a:Assembly,s:number){
   for(const r of [-1,1]){
     a.cyl(rail,'brass',10.1,9,[x,y,r*269],'z',6)
     a.ring(rail,'steel',6.8,4,10,[x,y,r*278],'z',16)
-    a.tube(rail,'rubber',[[x,y,r*281],[x,r*8+y,r*292],[x/2,y-25,r*293],[x/2,y-60,r*258]],5)
+    a.tube(rail,'rubber',[[x,y,r*281],[x,y-1,r*290],[s*48,y-9,r*293],[s*43,y-23,r*287]],5)
   }
   const valve=a.part('fuel','Pressure regulator · '+name(s),'brushed',
     'Regulates the pressure difference between fuel supply and manifold.',
     [s*6,17,-56],{parent:rail})
+  valve.position.x=-s*5
   a.cyl(valve,'steel',17,23,[x,y+3,-237],'y',32,16)
   a.ring(valve,'polished',18,12,4,[x,y+10,-237],'y',32,.7)
   a.cyl(valve,'machined',15,8,[x,y+18,-237],'y',24,8)
@@ -250,9 +273,9 @@ function injection(a:Assembly,s:number){
     a.box(injector,'black',[13,11,15],[0,27,10],2)
     for(const h of [5,18,35,39])a.ring(injector,h===5||h===35?'rubber':'brushed',8,4,2.4,[0,h,0],'y',18,.5)
     a.cyl(injector,'steel',6,14,[0,38,0])
-    a.tube(rail,'rubber',[[s*58,300,z+17],[s*70,299,z+21],[s*83,304,z+19]],2.7,12)
+
   }
-  a.tube(rail,'rubber',[[s*83,304,283],[s*83,304,100],[s*83,304,-150],[s*83,304,-265]],5)
+
 }
 export function buildInduction(a:Assembly){
   trim(a)

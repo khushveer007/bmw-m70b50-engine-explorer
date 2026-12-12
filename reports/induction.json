@@ -1,0 +1,797 @@
+{
+  "engine": "BMW M70B50",
+  "pose": "Assembled · 0°",
+  "scope": "Intake, fuel and exhaust against other systems, plus runner-to-runner intake. Excludes direct parent-child joints, contained solids without surface crossing, and other within-system pairs. Interface contacts include intentional insertions, approximated as overlapping solids. Penetration depth not measured.",
+  "toleranceMm": 0,
+  "possible": 2323948,
+  "candidates": 2133,
+  "contacts": [
+    {
+      "pair": [
+        "M70-1246 Throttle actuator · 7–12",
+        "M70-1164 Ignition and injection wiring trunk · bank 1–6"
+      ],
+      "contact": "Cable terminating at wiring harness",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1250 Fuel injector 1",
+        "M70-1297 Intake runner 1"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1250 Fuel injector 1",
+        "M70-1165 Injector connector branch 1"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1251 Fuel injector 2",
+        "M70-1307 Intake runner 2"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1251 Fuel injector 2",
+        "M70-1166 Injector connector branch 2"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1252 Fuel injector 3",
+        "M70-1317 Intake runner 3"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1252 Fuel injector 3",
+        "M70-1167 Injector connector branch 3"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1253 Fuel injector 4",
+        "M70-1327 Intake runner 4"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1253 Fuel injector 4",
+        "M70-1168 Injector connector branch 4"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1254 Fuel injector 5",
+        "M70-1337 Intake runner 5"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1254 Fuel injector 5",
+        "M70-1169 Injector connector branch 5"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1255 Fuel injector 6",
+        "M70-1347 Intake runner 6"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1255 Fuel injector 6",
+        "M70-1170 Injector connector branch 6"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1273 Throttle actuator · 1–6",
+        "M70-1206 Ignition and injection wiring trunk · bank 7–12"
+      ],
+      "contact": "Cable terminating at wiring harness",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1277 Fuel injector 7",
+        "M70-1357 Intake runner 7"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1277 Fuel injector 7",
+        "M70-1207 Injector connector branch 7"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1278 Fuel injector 8",
+        "M70-1367 Intake runner 8"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1278 Fuel injector 8",
+        "M70-1208 Injector connector branch 8"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1279 Fuel injector 9",
+        "M70-1377 Intake runner 9"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1279 Fuel injector 9",
+        "M70-1209 Injector connector branch 9"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1280 Fuel injector 10",
+        "M70-1387 Intake runner 10"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1280 Fuel injector 10",
+        "M70-1210 Injector connector branch 10"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1281 Fuel injector 11",
+        "M70-1397 Intake runner 11"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1281 Fuel injector 11",
+        "M70-1211 Injector connector branch 11"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1282 Fuel injector 12",
+        "M70-1407 Intake runner 12"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1282 Fuel injector 12",
+        "M70-1212 Injector connector branch 12"
+      ],
+      "contact": "Injector electrical connector or nozzle in corresponding runner",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1290 Port gasket 1",
+        "M70-0503 Intake port flange 1"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1294 Port gasket 1",
+        "M70-0514 Exhaust port flange 1"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1297 Intake runner 1",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1297 Intake runner 1",
+        "M70-0503 Intake port flange 1"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1298 Exhaust runner 1",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1298 Exhaust runner 1",
+        "M70-0514 Exhaust port flange 1"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1300 Port gasket 2",
+        "M70-0527 Intake port flange 2"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1304 Port gasket 2",
+        "M70-0538 Exhaust port flange 2"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1307 Intake runner 2",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1307 Intake runner 2",
+        "M70-0527 Intake port flange 2"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1308 Exhaust runner 2",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1308 Exhaust runner 2",
+        "M70-0538 Exhaust port flange 2"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1310 Port gasket 3",
+        "M70-0551 Intake port flange 3"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1314 Port gasket 3",
+        "M70-0562 Exhaust port flange 3"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1317 Intake runner 3",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1317 Intake runner 3",
+        "M70-0551 Intake port flange 3"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1318 Exhaust runner 3",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1318 Exhaust runner 3",
+        "M70-0562 Exhaust port flange 3"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1320 Port gasket 4",
+        "M70-0575 Intake port flange 4"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1324 Port gasket 4",
+        "M70-0586 Exhaust port flange 4"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1327 Intake runner 4",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1327 Intake runner 4",
+        "M70-0575 Intake port flange 4"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1328 Exhaust runner 4",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1328 Exhaust runner 4",
+        "M70-0586 Exhaust port flange 4"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1330 Port gasket 5",
+        "M70-0599 Intake port flange 5"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1334 Port gasket 5",
+        "M70-0610 Exhaust port flange 5"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1337 Intake runner 5",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1337 Intake runner 5",
+        "M70-0599 Intake port flange 5"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1338 Exhaust runner 5",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1338 Exhaust runner 5",
+        "M70-0610 Exhaust port flange 5"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1340 Port gasket 6",
+        "M70-0623 Intake port flange 6"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1344 Port gasket 6",
+        "M70-0634 Exhaust port flange 6"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1347 Intake runner 6",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1347 Intake runner 6",
+        "M70-0623 Intake port flange 6"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1348 Exhaust runner 6",
+        "M70-0440 Cylinder head • bank 1"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1348 Exhaust runner 6",
+        "M70-0634 Exhaust port flange 6"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1350 Port gasket 7",
+        "M70-0707 Intake port flange 7"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1354 Port gasket 7",
+        "M70-0718 Exhaust port flange 7"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1357 Intake runner 7",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1357 Intake runner 7",
+        "M70-0707 Intake port flange 7"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1358 Exhaust runner 7",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1358 Exhaust runner 7",
+        "M70-0718 Exhaust port flange 7"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1360 Port gasket 8",
+        "M70-0731 Intake port flange 8"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1364 Port gasket 8",
+        "M70-0742 Exhaust port flange 8"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1367 Intake runner 8",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1367 Intake runner 8",
+        "M70-0731 Intake port flange 8"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1368 Exhaust runner 8",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1368 Exhaust runner 8",
+        "M70-0742 Exhaust port flange 8"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1370 Port gasket 9",
+        "M70-0755 Intake port flange 9"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1374 Port gasket 9",
+        "M70-0766 Exhaust port flange 9"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1377 Intake runner 9",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1377 Intake runner 9",
+        "M70-0755 Intake port flange 9"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1378 Exhaust runner 9",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1378 Exhaust runner 9",
+        "M70-0766 Exhaust port flange 9"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1380 Port gasket 10",
+        "M70-0779 Intake port flange 10"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1384 Port gasket 10",
+        "M70-0790 Exhaust port flange 10"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1387 Intake runner 10",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1387 Intake runner 10",
+        "M70-0779 Intake port flange 10"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1388 Exhaust runner 10",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1388 Exhaust runner 10",
+        "M70-0790 Exhaust port flange 10"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1390 Port gasket 11",
+        "M70-0803 Intake port flange 11"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1394 Port gasket 11",
+        "M70-0814 Exhaust port flange 11"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1397 Intake runner 11",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1397 Intake runner 11",
+        "M70-0803 Intake port flange 11"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1398 Exhaust runner 11",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1398 Exhaust runner 11",
+        "M70-0814 Exhaust port flange 11"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1400 Port gasket 12",
+        "M70-0827 Intake port flange 12"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1404 Port gasket 12",
+        "M70-0838 Exhaust port flange 12"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1407 Intake runner 12",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1407 Intake runner 12",
+        "M70-0827 Intake port flange 12"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1408 Exhaust runner 12",
+        "M70-0645 Cylinder head • bank 2"
+      ],
+      "contact": "Port entry at head face",
+      "status": "interface"
+    },
+    {
+      "pair": [
+        "M70-1408 Exhaust runner 12",
+        "M70-0838 Exhaust port flange 12"
+      ],
+      "contact": "Port seal or neck on corresponding register",
+      "status": "interface"
+    }
+  ],
+  "unexpected": 0,
+  "expectedUnexpected": 0,
+  "pass": true
+}

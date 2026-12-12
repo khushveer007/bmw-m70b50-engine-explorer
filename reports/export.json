@@ -9,10 +9,10 @@
     {
       "path": "public/models/assembled.glb",
       "explosion": 0,
-      "bytes": 31105040,
-      "sha256": "907a4b0f1d8f428f92c6349266490a6fb353a83e43761b3acda2b7cd7097d4ea",
-      "uniqueGeometries": 1139,
-      "omittedZeroAreaTrianglesInUniqueGeometries": 5791,
+      "bytes": 31288732,
+      "sha256": "a7f17f6862c125ad0206fb48257e7a938ed313467372c54b41a47a33b1a04703",
+      "uniqueGeometries": 1125,
+      "omittedZeroAreaTrianglesInUniqueGeometries": 5887,
       "status": "passed",
       "parts": 1408,
       "partsBySystem": {
@@ -36,12 +36,12 @@
       "partsWithGeometry": 1408,
       "partsWithDirectGeometry": 1405,
       "partsWithoutGeometry": [],
-      "nodes": 7492,
-      "meshInstances": 4510,
-      "uniqueMeshes": 1141,
-      "accessors": 3417,
+      "nodes": 7478,
+      "meshInstances": 4496,
+      "uniqueMeshes": 1127,
+      "accessors": 3375,
       "materials": 18,
-      "expandedTriangleCount": 2074852,
+      "expandedTriangleCount": 2078810,
       "dimensions": {
         "sourceBoundingBoxMeters": {
           "min": [
@@ -51,7 +51,7 @@
           ],
           "max": [
             0.34682395935058596,
-            0.4369499999880791,
+            0.4429499999880791,
             0.452281223228346
           ]
         },
@@ -63,13 +63,13 @@
           ],
           "max": [
             0.3468239619731903,
-            0.43695000001601875,
+            0.44295000001601875,
             0.452281223067654
           ]
         },
         "importedSpansMeters": [
           0.6936479239463806,
-          0.6469499998223036,
+          0.6529499998223036,
           0.8131496174425015
         ],
         "maximumErrorMeters": 1.3828277578564752e-8,
@@ -82,7 +82,7 @@
       "threeJs": {
         "status": "passed",
         "parts": 1408,
-        "meshInstances": 4510
+        "meshInstances": 4496
       },
       "khronos": {
         "status": "passed",
@@ -96,10 +96,10 @@
     {
       "path": "public/models/exploded.glb",
       "explosion": 1,
-      "bytes": 31141128,
-      "sha256": "8e30c4eb9a48361ca8ce17f3838b2422631e36dcc001b22199ca470f9e4fa54c",
-      "uniqueGeometries": 1139,
-      "omittedZeroAreaTrianglesInUniqueGeometries": 5791,
+      "bytes": 31324820,
+      "sha256": "5aabf70ea27b7c0cf8143af7743ab0a428ce5b14664bd83847dfec7a181d5cce",
+      "uniqueGeometries": 1125,
+      "omittedZeroAreaTrianglesInUniqueGeometries": 5887,
       "status": "passed",
       "parts": 1408,
       "partsBySystem": {
@@ -123,12 +123,12 @@
       "partsWithGeometry": 1408,
       "partsWithDirectGeometry": 1405,
       "partsWithoutGeometry": [],
-      "nodes": 7492,
-      "meshInstances": 4510,
-      "uniqueMeshes": 1141,
-      "accessors": 3417,
+      "nodes": 7478,
+      "meshInstances": 4496,
+      "uniqueMeshes": 1127,
+      "accessors": 3375,
       "materials": 18,
-      "expandedTriangleCount": 2074852,
+      "expandedTriangleCount": 2078810,
       "dimensions": {
         "sourceBoundingBoxMeters": {
           "min": [
@@ -138,7 +138,7 @@
           ],
           "max": [
             0.5738239593505859,
-            0.7669499999880791,
+            0.7729499999880791,
             0.6668999938964844
           ]
         },
@@ -150,13 +150,13 @@
           ],
           "max": [
             0.5738239619731904,
-            0.7669500000160188,
+            0.7729500000160188,
             0.6668999819755554
           ]
         },
         "importedSpansMeters": [
           1.1476479239463808,
-          1.312430000009956,
+          1.3184300000099558,
           1.1495999816939235
         ],
         "maximumErrorMeters": 1.1920928910669204e-8,
@@ -169,7 +169,7 @@
       "threeJs": {
         "status": "passed",
         "parts": 1408,
-        "meshInstances": 4510
+        "meshInstances": 4496
       },
       "khronos": {
         "status": "passed",

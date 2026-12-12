@@ -171,20 +171,20 @@ function buildHarness(a: Assembly, bank: number) {
   const primary = a.part('ignition', `Ignition and injection wiring trunk · bank ${bankLabel}`, 'plastic',
     'Routes the switched coil supply and injector branches along the inner bank.',
     [-bank * 41, 62, -19], { bank, status: 'Estimated routing and connector dimensions' })
-  const trunkX = bank * 56
-  const trunkY = 294
-  const points: V[] = [[bank * 23, 282, 300], [trunkX, trunkY, 254], [trunkX, trunkY, -225],
-    [bank * 52, 283, -280], [bank * 39, 277, -298]]
+  const trunkX = bank * 85
+  const trunkY = 304
+  const points: V[] = [[trunkX, trunkY, 271], [trunkX, trunkY, 254], [trunkX, trunkY, -225],
+    [trunkX, trunkY, -280], [trunkX, trunkY, -298]]
   cable(a, primary, 'rubber', points, 7.2, 32, 14)
   for (let n = firstCylinder; n < firstCylinder + 6; n++) {
-    const z = cylZ(n) - bank * 12
+    const z = cylZ(n) - bank * 14
     const branch = a.part('ignition', `Injector connector branch ${n}`, 'rubber',
       'Connects the injector solenoid to the electronic engine control unit.',
       [-bank * 22, 34, 0], { parent: primary, cylinder: n, detail: true })
-    cable(a, branch, 'rubber', [[trunkX, trunkY, z], [bank * 74, 296, z + 7],
-      [bank * 91, 283, z + 8], [bank * 98, 271, z + 6]], 3.0, 10, 8)
-    a.box(branch, 'plastic', [11, 13, 15], [bank * 98, 266, z + 6], 2.05)
-    a.box(branch, 'steel', [12, 2, 15.5], [bank * 98, 269.5, z + 6], 0.4)
+    cable(a, branch, 'rubber', [[trunkX, trunkY, z + 19], [bank * 74, 304, z + 23],
+      [bank * 63, 301, z + 23], [bank * 59, 301, z + 16]], 2.4, 10, 8)
+    a.box(branch, 'plastic', [11, 9, 8], [bank * 59, 301, z + 19], 1.65)
+    a.box(branch, 'steel', [12, 1.6, 7], [bank * 59, 305, z + 19], 0.4)
   }
 }
 
