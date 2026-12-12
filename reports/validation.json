@@ -3,13 +3,13 @@
   "schemaVersion": 1,
   "nodeVersion": "v22.22.1",
   "summary": {
-    "pass": 96,
+    "pass": 100,
     "fail": 0,
     "unexecuted": 0
   },
   "geometry": {
-    "logicalParts": 1128,
-    "meshInstances": 3583,
+    "logicalParts": 1408,
+    "meshInstances": 4510,
     "timingLinkPitchApproximation": 0.004550383774995614
   },
   "sampling": {
@@ -888,6 +888,43 @@
       "units": "vertices"
     },
     {
+      "id": "missing bearing fit geometry probes",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0,
+      "maxError": 0,
+      "status": "pass",
+      "units": "parts"
+    },
+    {
+      "id": "main journal coaxial stations",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "rendered main and big-end bearing shell widths",
+      "expected": 0,
+      "measured": 3.8146972514141453e-7,
+      "tolerance": 0.01,
+      "maxError": 3.8146972514141453e-7,
+      "status": "pass",
+      "units": "mm"
+    },
+    {
+      "id": "rendered nominal modeled journal widths",
+      "expected": 0,
+      "measured": 0,
+      "tolerance": 0.01,
+      "maxError": 0,
+      "status": "pass",
+      "units": "mm",
+      "detail": "Checks model fit dimensions of 26 mm at the main journals and 36 mm at the crankpins."
+    },
+    {
       "id": "crankpin bearing centers measured in scene",
       "expected": 0,
       "measured": 9.565974336450908e-14,
@@ -1042,8 +1079,8 @@
     },
     {
       "id": "unique logical component IDs",
-      "expected": 1128,
-      "measured": 1128,
+      "expected": 1408,
+      "measured": 1408,
       "tolerance": null,
       "maxError": null,
       "status": "pass"
