@@ -2,6 +2,7 @@ import { Box3, DoubleSide, Mesh, Ray } from 'three'
 import type { BufferGeometry, Object3D } from 'three'
 import type { MeshBVH } from 'three-mesh-bvh'
 import { meshDistance, treeFor } from './mesh-distance'
+import { containsSurfaceComponent } from './mesh-containment'
 import type { Assembly, Part } from '../src/assembly'
 import { simulate } from '../src/simulation'
 import { numberCheck, unexecutedCheck, type Check, cycleDeg, stepDeg } from './kinematic-validation'
@@ -37,7 +38,8 @@ type Pair = {
   unresolvedIntervals: number
   queryCount: number
   exactMinimum: boolean
-  firstContact: { angle: number, point: number[] } | null
+  firstContact: { angle: number, point: number[], kind: 'surface' | 'containment' } | null
+  containmentTested: boolean
 }
 
 const collisionThreshold = 1e-6
@@ -145,7 +147,7 @@ function buildPairs(categories: ReturnType<typeof pairCategories>, step: number)
         pairs.push({
           category: c.id, a, b, minimum: Infinity, minimumAngle: 0, exactMinimum: false,
           rate, axialGap, searchDistance: Math.max(0.20, rate * step / 2 + 0.025),
-          contactSamples: 0, unresolvedIntervals: 0, queryCount: 0, firstContact: null,
+          contactSamples: 0, unresolvedIntervals: 0, queryCount: 0, firstContact: null, containmentTested: false,
         })
       }
     }
@@ -167,7 +169,7 @@ function surfaceDistance(pair: Pair, angle: number, radius: number) {
       distance = nearest.distance
       if (distance <= collisionThreshold) {
         pair.contactSamples++
-        if (!pair.firstContact) pair.firstContact = { angle, point: nearest.point.toArray() }
+        if (!pair.firstContact) pair.firstContact = { angle, point: nearest.point.toArray(), kind: 'surface' }
       }
       if (distance <= pair.minimum || !pair.exactMinimum) {
         pair.minimum = distance
@@ -206,6 +208,22 @@ export function validateClearances(assembly: Assembly, options: { coarseStep?: n
     }
   }
 
+  // With no surface crossings, containment can only persist from the initial pose.
+  if (start === 0) {
+    for (const pair of pairs) {
+      if (aabbSeparation(pair.a.bounds, pair.b.bounds) > collisionThreshold) continue
+      const first = containsSurfaceComponent(pair.a.mesh, pair.b.mesh)
+      const second = containsSurfaceComponent(pair.b.mesh, pair.a.mesh)
+      pair.containmentTested = first.tested || second.tested
+      const point = first.contactPoint ?? second.contactPoint
+      if (point) {
+        pair.firstContact = { angle: 0, point, kind: 'containment' }
+        pair.contactSamples++
+        pair.minimum = 0
+        pair.exactMinimum = true
+      }
+    }
+  }
   let adaptiveAngles = 0
   const maxPairCount = pairs.length
   const testedPairs = pairs.map((_, index) => index)
@@ -275,6 +293,7 @@ export function validateClearances(assembly: Assembly, options: { coarseStep?: n
       meshPairs: family.length,
       pairsInContact: failures.length,
       unresolvedIntervals: unresolved.reduce((sum, pair) => sum + pair.unresolvedIntervals, 0),
+      initialPoseClosedMeshPairsTested: family.filter(pair => pair.containmentTested).length,
       narrowPhaseQueries: family.reduce((sum, pair) => sum + pair.queryCount, 0),
       minimumSampledClearanceMm: min?.minimum ?? null,
       exactAtReportedSample: min?.exactMinimum ?? false,
@@ -286,7 +305,7 @@ export function validateClearances(assembly: Assembly, options: { coarseStep?: n
   })
   return {
     method: 'AABB broad phase, triangle-mesh BVH nearest surfaces, adaptive refinement of small unproven intervals.',
-    coverage: 'Visible moving mechanism surfaces in the categories below. A shell that starts fully contained inside another closed solid without crossing its surface requires an additional volume check.',
+    coverage: 'Rigid moving mechanism surfaces in the listed categories. Three-direction ray parity tests containment at 0° for triangulated watertight shells. Open and non-manifold meshes receive surface checks.',
     clearanceThresholdMm: collisionThreshold,
     minAngle: start,
     maxAngle: end,

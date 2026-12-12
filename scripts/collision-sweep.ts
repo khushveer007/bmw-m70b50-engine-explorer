@@ -36,6 +36,7 @@ function mergeResults(group: Result[]): Result {
     nearContacts: [...near.values()],
     pairsInContact: contacts.size,
     unresolvedIntervals: [...near.values()].reduce((sum, location) => sum + location.intervals, 0),
+    initialPoseClosedMeshPairsTested: group.reduce((sum, result) => sum + result.initialPoseClosedMeshPairsTested, 0),
     narrowPhaseQueries: group.reduce((sum, result) => sum + result.narrowPhaseQueries, 0),
   }
 }

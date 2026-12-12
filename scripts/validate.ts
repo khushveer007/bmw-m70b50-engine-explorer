@@ -8,6 +8,7 @@ import { measureBores } from './geometry-collision'
 import { runCollisionSweep } from './collision-sweep'
 import { validateGeometryMotion } from './geometry-motion'
 import { testMeshDistances } from './mesh-distance'
+import { containsSurfaceComponent } from './mesh-containment'
 
 const folder = fileURLToPath(new URL('../reports/', import.meta.url))
 mkdirSync(folder, { recursive: true })
@@ -19,6 +20,15 @@ const assembly = buildModel()
 const geometryMotion = validateGeometryMotion(assembly)
 const testBox = new BoxGeometry(2, 2, 2)
 const distanceTest = testMeshDistances(() => new Mesh(testBox))
+const container = new Mesh(new BoxGeometry(6, 6, 6))
+const contained = new Mesh(testBox)
+const separate = new Mesh(testBox)
+separate.position.set(4.5, 0, 0)
+separate.updateMatrixWorld(true)
+const containmentTest = {
+  contained: Boolean(containsSurfaceComponent(container, contained).contactPoint),
+  separate: Boolean(containsSurfaceComponent(container, separate).contactPoint),
+}
 const checks = [
   ...numerical.checks,
   ...transport.checks,
@@ -27,6 +37,8 @@ const checks = [
   numberCheck('mesh distance regression with 0.25 mm gap', 0.25, distanceTest.nominalGap ?? Infinity, 1e-9, 'mm'),
   exactCheck('mesh distance respects maximum search radius', true, distanceTest.belowSearchCutoff === null),
   numberCheck('mesh distance detects overlapping faces', 0, distanceTest.faceCrossing ?? Infinity, 1e-9, 'mm'),
+  exactCheck('ray parity detects fully enclosed mesh', true, containmentTest.contained),
+  exactCheck('ray parity excludes separate mesh', false, containmentTest.separate),
 ]
 const statuses = (observations: { status: string }[]) => ({
   pass: observations.filter(check => check.status === 'pass').length,
