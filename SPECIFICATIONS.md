@@ -13,7 +13,7 @@ Design basis for a real-time educational assembly, early production through Marc
 |Verified|Firing sequence 1 · 7 · 5 · 11 · 3 · 9 · 6 · 12 · 2 · 8 · 4 · 10|Course p.3, [1989 750iL workshop data](https://charm.li/BMW/1989/750iL%20%28E32%2F2%29%20V12-4988cc%205.0L%20SOHC%20%28M70%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Ignition%20System/Firing%20Order/)|
 |Derived|37.5 crank throw, 60° firing spacing, 720° cycle, 360° cam turn per cycle|Half stroke and even four-stroke phasing|
 |Derived|Exhaust 128–376° centered at 252°, inlet 340–588° centered at 464°, 36° overlap|Zero lash, symmetric around the documented centers in fig.16. Degrees after firing TDC.|
-|Estimated|Deck 206.5 from crank, crown 33 above wrist pin, cam radius from crank 320, head width ~145, intake flange radial 260, plenum centers ~266 from centerline|Scaled relative to 84 bore and 135 rod in figs.4, 5 and 14. Allow about ±4 mm on deck and crown and ±15–30 mm on peripheral proportions. See ASSUMPTIONS.md.|
+|Estimated|Deck 206.5 from crank, crown 34.45 above wrist pin, cam radius from crank 320, head width ~145, intake flange radial 260, plenum centers ~266 from centerline|Scaled relative to 84 bore and 135 rod in figs.4, 5 and 14. Allow about ±4 mm on deck and crown and ±15–30 mm on peripheral proportions. See ASSUMPTIONS.md.|
 |Unknown|Factory lift samples between endpoints, ECU spark surface versus load and speed, full as-cast contours and internal drillings, exact tolerances for unlisted dimensions|Only the published values above and those individually cited in REFERENCES.md count as sourced. All remaining construction coordinates are estimates.|
 
 ## Datums and constraints
