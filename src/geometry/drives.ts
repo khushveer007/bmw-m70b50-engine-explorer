@@ -124,7 +124,7 @@ function buildTimingSprockets(a: Assembly, layout: ReturnType<typeof timingLayou
     plate(a, part, sprocketProfile(wheel.radius, wheel.teeth, wheel.pocketZero, shaftRadius, isCam),
       'steel', 4.65, -2.325, 0.095);
     a.ring(part, 'polished', isCam ? 21 : 24, shaftRadius, 6, [0, 0, 0], 'z', 36, 0.42);
-    if (isCam) boltCircle(a, part, 6, 29, 2.5, 4.9);
+    if (isCam) boltCircle(a, part, 6, 29, 1.3, 4.5);
     a.drive(({ totalAngle }) => {
       part.rotation.z = -(totalAngle * RAD * layout.sprockets[0].teeth / wheel.teeth) % TAU;
     });

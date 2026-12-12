@@ -1,0 +1,67 @@
+{
+  "stepDegrees": 0.5,
+  "sampleCount": 1441,
+  "cycleDegrees": 720,
+  "method": "AABB rejection and MeshBVH surface intersections in assembled model transforms",
+  "limitations": [
+    "This sampled sweep covers the listed surface pairs only.",
+    "Tests inspect surface intersections. They do not detect complete containment or bound the clearance between samples.",
+    "Other accessory and static mating interfaces remain outside this sweep."
+  ],
+  "results": [
+    {
+      "test": "Vibration damper and trigger wheel versus front cover, pump and pickups",
+      "candidatePairsAfterAxialFilter": 282,
+      "boundingVolumeHierarchyQueries": 85899,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    },
+    {
+      "test": "Timing chain versus sprockets and guide shoes",
+      "candidatePairsAfterAxialFilter": 16884,
+      "boundingVolumeHierarchyQueries": 610140,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    },
+    {
+      "test": "Timing chain and sprockets versus block and cover castings",
+      "candidatePairsAfterAxialFilter": 0,
+      "boundingVolumeHierarchyQueries": 0,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    },
+    {
+      "test": "Both accessory belts versus all pulleys and fan coupling",
+      "candidatePairsAfterAxialFilter": 130,
+      "boundingVolumeHierarchyQueries": 59942,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    },
+    {
+      "test": "Water pump rotor versus seal, housing and timing cover",
+      "candidatePairsAfterAxialFilter": 171,
+      "boundingVolumeHierarchyQueries": 18733,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    },
+    {
+      "test": "Alternator rotor versus stator, alternator housing and hydraulic pump",
+      "candidatePairsAfterAxialFilter": 153,
+      "boundingVolumeHierarchyQueries": 95982,
+      "expectedIntersections": 0,
+      "observedIntersections": 0,
+      "firstIntersection": null,
+      "pass": true
+    }
+  ]
+}
