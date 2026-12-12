@@ -454,20 +454,26 @@ function buildRods(a: Assembly) {
   }
 }
 
+export const pistonBowlProfile = [[30.3, 0], [29.2, .5], [25.1, 4.2], [22.5, 5.1]] as const
+
+export function pistonBowlCenter(bank: number): [number, number] {
+  return [bank * 5, -bank * 8.8]
+}
+
 function pistonCrown(bank: number): BufferGeometry {
   const land = SKIRT_RADIUS - .28
   const top = D.crown
   // Bank-specific bowl follows Figure 12. Section centers convert local −Z to sweep +Y.
-  const cx = bank * 5
-  const cy = bank * 8.8
+  const [cx, axial] = pistonBowlCenter(bank)
+  const cy = -axial
+  const recess = pistonBowlProfile.map(([radius, depth]): SectionPoint => [radius, top - depth, cx, cy])
   return revolved([
     [31.8, 12], [39.7, 12], [land - .5, 12.6], [land, 13.4], [land, 15.9],
     [38.7, 16.05], [38.65, 19.95], [land, 20.1], [land, 22.05],
     [39.25, 22.2], [39.25, 24.45], [land, 24.6], [land, 26.55],
     [39.25, 26.7], [39.25, 28.65], [land - .09, 28.8],
     [land - .09, top - .8], [land - .58, top],
-    [30.3, top, cx, cy], [29.2, top - .5, cx, cy], [25.1, top - 4.2, cx, cy],
-    [22.5, top - 5.1, cx, cy], [0, top - 5.1, cx, cy],
+    ...recess, [0, top - pistonBowlProfile.at(-1)![1], cx, cy],
     [0, 18.2], [29.5, 18.2], [31.8, 16.5],
   ], 104)
 }
