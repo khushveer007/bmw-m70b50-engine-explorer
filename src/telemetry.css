@@ -1,0 +1,315 @@
+.tele-panel {
+  --tele-bg: #17191c;
+  --tele-text: #eef0f3;
+  --tele-muted: #979da5;
+  --tele-line: rgba(255, 255, 255, .10);
+  --tele-amber: #ffb44a;
+  --tele-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  background: var(--tele-bg);
+  color: var(--tele-text);
+  font: 400 12px/1.4 'Inter Variable', Inter, system-ui, sans-serif;
+}
+
+.tele-section {
+  padding: 15px 16px 14px;
+  border-bottom: 1px solid var(--tele-line);
+}
+
+.tele-section:last-child {
+  border-bottom: 0;
+}
+
+.tele-section-heading {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tele-section-heading h3 {
+  margin: 0;
+  color: var(--tele-text);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.tele-section-heading span {
+  color: var(--tele-muted);
+  font-size: 10px;
+}
+
+.tele-section-heading .tele-selected-stroke {
+  color: var(--tele-stroke, var(--tele-muted));
+  font: 500 11px/1.4 var(--tele-mono);
+}
+
+.tele-overview {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.tele-summary,
+.tele-measures {
+  display: grid;
+  margin: 0;
+}
+
+.tele-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 9px;
+}
+
+.tele-measures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 13px;
+}
+
+.tele-readout dt {
+  margin: 0 0 2px;
+  overflow-wrap: break-word;
+  color: var(--tele-muted);
+  font-size: 10px;
+}
+
+.tele-readout dd {
+  margin: 0;
+  font: 500 14px/1.26 var(--tele-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tele-readout small {
+  margin-left: 4px;
+  color: var(--tele-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.tele-summary .tele-readout dd {
+  font-size: 13px;
+}
+
+.tele-summary [data-value="firing"] {
+  color: var(--tele-amber);
+}
+
+.tele-bank {
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr);
+  align-items: center;
+  gap: 3px;
+}
+
+.tele-bank + .tele-bank {
+  margin-top: 5px;
+}
+
+.tele-bank > span {
+  color: var(--tele-muted);
+  font-size: 10px;
+}
+
+.tele-bank > div,
+.tele-firing {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.tele-cylinder,
+.tele-firing-event {
+  min-width: 0;
+  border: 1px solid var(--tele-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tele-text);
+  font: 500 11px/1.02 var(--tele-mono);
+  text-align: center;
+  cursor: pointer;
+}
+
+.tele-cylinder {
+  position: relative;
+  display: grid;
+  min-height: 36px;
+  place-content: center;
+  gap: 3px;
+  padding: 4px 0 6px;
+  overflow: hidden;
+}
+
+.tele-cylinder:hover,
+.tele-firing-event:hover {
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .05);
+}
+
+.tele-cylinder[aria-pressed="true"],
+.tele-firing-event[aria-current="step"] {
+  border-color: rgba(255, 180, 74, .55);
+  background: rgba(255, 180, 74, .10);
+  color: var(--tele-amber);
+}
+
+.tele-cylinder:focus-visible,
+.tele-firing-event:focus-visible,
+.tele-graph-seek:focus-visible {
+  outline: 1px solid var(--tele-amber);
+  outline-offset: 2px;
+}
+
+.tele-cylinder-stroke {
+  color: var(--tele-stroke, var(--tele-muted));
+  font-size: 8px;
+}
+
+.tele-cylinder i {
+  position: absolute;
+  inset: auto 2px 1px;
+  height: 2px;
+  transform: scaleX(var(--tele-progress, 0));
+  transform-origin: left center;
+  background: var(--tele-stroke);
+}
+
+.tele-panel [data-stroke="Power"] {
+  --tele-stroke: #ffb44a;
+}
+.tele-panel [data-stroke="Exhaust"] {
+  --tele-stroke: #c4a196;
+}
+.tele-panel [data-stroke="Intake"] {
+  --tele-stroke: #9ebecd;
+}
+.tele-panel [data-stroke="Compression"] {
+  --tele-stroke: #cad0d8;
+}
+
+.tele-stroke-key,
+.tele-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 11px;
+}
+
+.tele-stroke-key {
+  margin-top: 8px;
+}
+
+.tele-stroke-key span,
+.tele-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tele-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.tele-stroke-key i {
+  width: 5px;
+  height: 5px;
+  background: var(--tele-stroke);
+}
+
+.tele-graph-seek {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.tele-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tele-grid line {
+  stroke: var(--tele-line);
+  stroke-width: .65;
+}
+
+.tele-grid text {
+  fill: var(--tele-muted);
+  font: 400 9px var(--tele-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tele-travel {
+  --tele-curve: #e3e6ec;
+}
+.tele-intake {
+  --tele-curve: #8db8cc;
+}
+.tele-exhaust {
+  --tele-curve: #ffb44a;
+}
+
+.tele-curve {
+  fill: none;
+  stroke: var(--tele-curve);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tele-curve.tele-exhaust {
+  stroke-dasharray: 2.8 1.8;
+}
+
+.tele-marker line {
+  stroke: var(--tele-amber);
+  stroke-opacity: .58;
+  stroke-width: .8;
+  stroke-dasharray: 2 2;
+}
+
+.tele-marker circle {
+  fill: var(--tele-bg);
+  stroke: var(--tele-curve);
+  stroke-width: 1;
+}
+
+.tele-legend {
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.tele-legend i {
+  width: 10px;
+  border-top: 1px solid var(--tele-curve);
+}
+
+.tele-legend .tele-exhaust i {
+  border-top-style: dashed;
+}
+
+.tele-chart-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px 8px;
+  margin-top: 6px;
+  color: var(--tele-muted);
+  font-size: 10px;
+}
+
+.tele-firing-event {
+  display: grid;
+  min-height: 38px;
+  place-content: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.tele-firing-event strong {
+  font-weight: 500;
+}
+
+.tele-firing-event small {
+  color: var(--tele-muted);
+  font-size: 9px;
+}
